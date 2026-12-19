@@ -1541,3 +1541,31 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+static const u16 sTalBaseBlocks[] = INCBIN_U16("data/tilesets/quellgrund/base_blocks.bin");
+static const u16 sTalBaseBehavior[] = INCBIN_U16("data/tilesets/quellgrund/base_behavior.bin");
+
+const struct Tileset gTileset_TalBase =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = sTalBase,
+    .palettes = (const u16 (*)[16])sTalPalette,
+    .metatiles = sTalBaseBlocks,
+    .metatileAttributes = sTalBaseBehavior,
+    .callback = NULL,
+};
+
+static const u16 sTalDetailBlocks[] = INCBIN_U16("data/tilesets/quellgrund/detail_blocks.bin");
+static const u16 sTalDetailBehavior[] = INCBIN_U16("data/tilesets/quellgrund/detail_behavior.bin");
+
+const struct Tileset gTileset_TalDetail =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = sTalDetail,
+    .palettes = (const u16 (*)[16])sTalPalette,
+    .metatiles = sTalDetailBlocks,
+    .metatileAttributes = sTalDetailBehavior,
+    .callback = NULL,
+};

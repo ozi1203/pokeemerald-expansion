@@ -271,14 +271,14 @@
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
 #define VAR_QUELLGRUND_SURVEY                            0x40F7 // 0 new, 1 met friend, 2 tracking, 3 found tracks, 4 reported
-#define VAR_UNUSED_0x40F8                                0x40F8 // Unused Var
-#define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
-#define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
-#define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
-#define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
-#define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
+#define VAR_TAL_INTRO    0x40F8
+#define VAR_TAL_MILL    0x40F9
+#define VAR_TAL_CHIMES    0x40FA
+#define VAR_TAL_BOOK    0x40FB
+#define VAR_TAL_BELL    0x40FC
+#define VAR_TAL_LETTER    0x40FD
+#define VAR_TAL_RELIC    0x40FE
+#define VAR_TAL_JOURNAL    0x40FF
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)

@@ -1,23 +1,40 @@
 Quellgrund_Home_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Quellgrund_Home_Ankunft
 	.byte 0
 
-Quellgrund_Home_EventScript_Mutter::
-	goto_if_ge VAR_QUELLGRUND_SURVEY, 4, Quellgrund_Home_EventScript_Mutter_4
-	msgbox Quellgrund_Home_Text_Mutter_0, MSGBOX_NPC
+Quellgrund_Home_Ankunft::
+	setrespawn HEAL_LOCATION_TAL_QUELLGRUND_HOME
 	end
 
-Quellgrund_Home_Text_Mutter_0:
-	.string "Dein Freund war schon\n"
-	.string "zweimal hier. Er wartet\p"
-	.string "vor dem Haus auf dich.\n"
-	.string "Und lass die nassen Schuhe\p"
-	.string "unten!$"
-
-Quellgrund_Home_EventScript_Mutter_4:
-	msgbox Quellgrund_Home_Text_Mutter_4, MSGBOX_NPC
+Quellgrund_Home_Mama::
+	goto_if_set FLAG_SYS_POKEMON_GET, Quellgrund_Home_Rast
+	msgbox Quellgrund_Home_Text_Frueh, MSGBOX_NPC
 	end
 
-Quellgrund_Home_Text_Mutter_4:
-	.string "Dein Freund ist gerade vor\n"
-	.string "Freude durch den halben\p"
-	.string "Ort gerannt!$"
+Quellgrund_Home_Rast::
+	lock
+	faceplayer
+	msgbox Quellgrund_Home_Text_Bank, MSGBOX_DEFAULT
+	closemessage
+	fadescreen 1
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen 0
+	msgbox Quellgrund_Home_Text_Los, MSGBOX_DEFAULT
+	release
+	end
+
+Quellgrund_Home_Text_Frueh:
+	.string "Den ersten Stein habe ich\n"
+	.string "noch für Hagel gehalten.\p"
+	.string "Sag ihm bitte, dass wir\n"
+	.string "eine Klingel haben.$"
+
+Quellgrund_Home_Text_Bank:
+	.string "Setz dich kurz. Ich\n"
+	.string "kümmere mich um dein Team.$"
+
+Quellgrund_Home_Text_Los:
+	.string "Alle wieder fit. Gute\n"
+	.string "Reise!$"

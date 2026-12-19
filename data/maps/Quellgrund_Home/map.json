@@ -1,16 +1,16 @@
 {
   "id": "MAP_QUELLGRUND_HOME",
   "name": "Quellgrund_Home",
-  "layout": "LAYOUT_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F",
+  "layout": "LAYOUT_QUELLGRUND_HOME",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
-  "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+  "region_map_section": "MAPSEC_QUELLGRUND",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
   "allow_cycling": false,
   "allow_escaping": false,
-  "allow_running": false,
+  "allow_running": true,
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
@@ -25,27 +25,27 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Quellgrund_Home_EventScript_Mutter",
+      "script": "Quellgrund_Home_Mama",
       "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 8,
-      "y": 8,
+      "x": 5,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_QUELLGRUND",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_QUELLGRUND",
       "dest_warp_id": "1"
     },
     {
       "x": 9,
-      "y": 8,
-      "elevation": 0,
-      "dest_map": "MAP_QUELLGRUND",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 8,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_QUELLGRUND_HOME_2F",

@@ -1,16 +1,16 @@
 {
   "id": "MAP_QUELLGRUND_HAUS2",
   "name": "Quellgrund_Haus2",
-  "layout": "LAYOUT_HOUSE2",
+  "layout": "LAYOUT_QUELLGRUND_HAUS2",
   "music": "MUS_LITTLEROOT",
   "region": "REGION_HOENN",
-  "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+  "region_map_section": "MAPSEC_QUELLGRUND",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
   "allow_cycling": false,
   "allow_escaping": false,
-  "allow_running": false,
+  "allow_running": true,
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 7,
-      "y": 4,
+      "x": 8,
+      "y": 5,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -44,7 +44,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_M",
       "x": 7,
-      "y": 5,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -57,15 +57,15 @@
   ],
   "warp_events": [
     {
-      "x": 3,
-      "y": 7,
+      "x": 5,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_QUELLGRUND",
       "dest_warp_id": "3"
     },
     {
-      "x": 4,
-      "y": 7,
+      "x": 6,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_QUELLGRUND",
       "dest_warp_id": "3"

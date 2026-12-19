@@ -1630,6 +1630,54 @@
       "y": 4,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_QUELLGRUND",
+      "name": "QÜLLGRUND",
+      "x": 4,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_QUELLWALD",
+      "name": "QÜLLWALD",
+      "x": 3,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_QUELLPFAD",
+      "name": "QÜLLPFAD",
+      "x": 4,
+      "y": 10,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MUEHLSTEG",
+      "name": "MÜHLSTEG",
+      "x": 4,
+      "y": 9,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_WINDGRAT",
+      "name": "WINDGRAT",
+      "x": 4,
+      "y": 8,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_HOHENFELS",
+      "name": "HOHENFELS",
+      "x": 4,
+      "y": 7,
+      "width": 1,
+      "height": 1
     }
   ]
 }

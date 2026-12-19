@@ -3038,3 +3038,8 @@ const u16 ALIGNED(4) gTilesetPalettes_General_Frlg[][16] =
 const u32 gTilesetTiles_General_Frlg[] = INCGFX_U32("data/tilesets/primary/general_frlg/tiles.png", ".4bpp.smol");
 
 #endif // IS_FRLG
+
+// Shared landscape graphics, indexed 4 bpp, 512 tiles per bank.
+static const u32 sTalBase[] = INCBIN_U32("data/tilesets/quellgrund/base.bin");
+static const u32 sTalDetail[] = INCBIN_U32("data/tilesets/quellgrund/detail.bin");
+static const u16 sTalPalette[] ALIGNED(4) = INCBIN_U16("data/tilesets/quellgrund/palette.bin");

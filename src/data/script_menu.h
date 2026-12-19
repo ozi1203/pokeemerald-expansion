@@ -1133,8 +1133,22 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+static const struct MenuAction sTalPartners[] =
+{
+    {COMPOUND_STRING("Chelast")},
+    {COMPOUND_STRING("Fynx")},
+    {COMPOUND_STRING("Plinfa")},
+    {COMPOUND_STRING("Evoli")},
+    {COMPOUND_STRING("Wuffels")},
+    {COMPOUND_STRING("Zorua")},
+    {COMPOUND_STRING("Trasla")},
+    {COMPOUND_STRING("Viscora")},
+    {COMPOUND_STRING("Schneppke")},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
+    [MULTI_TAL_PARTNERS] = MULTICHOICE(sTalPartners),
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
     [MULTI_PC]                         = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_ENTERINFO]                  = MULTICHOICE(MultichoiceList_EnterInfo),

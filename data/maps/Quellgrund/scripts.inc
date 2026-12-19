@@ -1,218 +1,206 @@
 Quellgrund_MapScripts::
 	.byte 0
 
-Quellgrund_EventScript_Freund::
-	goto_if_ge VAR_QUELLGRUND_SURVEY, 4, Quellgrund_EventScript_Freund_4
-	goto_if_ge VAR_QUELLGRUND_SURVEY, 3, Quellgrund_EventScript_Freund_3
-	goto_if_ge VAR_QUELLGRUND_SURVEY, 2, Quellgrund_EventScript_Freund_2
-	goto_if_ge VAR_QUELLGRUND_SURVEY, 1, Quellgrund_EventScript_Freund_1
+Quellgrund_Station::
+	msgbox Quellgrund_Text_Station, MSGBOX_SIGN
+	end
+
+Quellgrund_Norden::
+	msgbox Quellgrund_Text_Norden, MSGBOX_SIGN
+	end
+
+Quellgrund_Wacht::
+	msgbox Quellgrund_Text_Wacht, MSGBOX_NPC
+	end
+
+Quellgrund_Karl::
+	msgbox Quellgrund_Text_Karl, MSGBOX_NPC
+	end
+
+Quellgrund_Lale::
+	msgbox Quellgrund_Text_Lale, MSGBOX_NPC
+	end
+
+Quellgrund_Ida::
+	msgbox Quellgrund_Text_Ida, MSGBOX_NPC
+	end
+
+Quellgrund_Tom::
+	msgbox Quellgrund_Text_Tom, MSGBOX_NPC
+	end
+
+Quellgrund_Selma::
+	msgbox Quellgrund_Text_Selma, MSGBOX_NPC
+	end
+
+Quellgrund_Milo::
+	msgbox Quellgrund_Text_Milo, MSGBOX_NPC
+	end
+
+Quellgrund_Pia::
+	msgbox Quellgrund_Text_Pia, MSGBOX_NPC
+	end
+
+Quellgrund_Ben::
+	msgbox Quellgrund_Text_Ben, MSGBOX_NPC
+	end
+
+Quellgrund_Rosa::
+	msgbox Quellgrund_Text_Rosa, MSGBOX_NPC
+	end
+
+Quellgrund_Jan::
+	msgbox Quellgrund_Text_Jan, MSGBOX_NPC
+	end
+
+Quellgrund_Kira::
+	msgbox Quellgrund_Text_Kira, MSGBOX_NPC
+	end
+
+Quellgrund_Freund::
+	goto_if_set FLAG_BADGE01_GET, Quellgrund_Brief
+	goto_if_set FLAG_SYS_POKEMON_GET, Quellgrund_Reise
+	goto_if_ge VAR_QUELLGRUND_SURVEY, 3, Quellgrund_Wald
+	goto_if_eq VAR_QUELLGRUND_SURVEY, 2, Quellgrund_Zeichen
 	setvar VAR_QUELLGRUND_SURVEY, 1
-	msgbox Quellgrund_Text_Freund_0, MSGBOX_NPC
+	msgbox Quellgrund_Text_Steine, MSGBOX_NPC
+	end
+Quellgrund_Zeichen:
+	msgbox Quellgrund_Text_Schild, MSGBOX_NPC
+	end
+Quellgrund_Wald:
+	msgbox Quellgrund_Text_Weiter, MSGBOX_NPC
+	end
+Quellgrund_Reise:
+	msgbox Quellgrund_Text_Pass, MSGBOX_NPC
+	end
+Quellgrund_Brief:
+	msgbox Quellgrund_Text_Abend, MSGBOX_NPC
 	end
 
-Quellgrund_Text_Freund_0:
-	.string "Du willst zur Liga. Ich\n"
-	.string "will wissen, wer nachts\p"
-	.string "über die Brücke läuft.\n"
-	.string "Hilfst du mir? Wacholder\p"
-	.string "wartet im Quellwald. Geh\n"
-	.string "nach Westen!$"
-
-Quellgrund_EventScript_Freund_1:
-	msgbox Quellgrund_Text_Freund_1, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Freund_1:
-	.string "Geh nach Westen über die\n"
-	.string "Brücke. Hinter der Station\p"
-	.string "liegt der Quellwald.$"
-
-Quellgrund_EventScript_Freund_2:
-	msgbox Quellgrund_Text_Freund_2, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Freund_2:
-	.string "Das Schild am Ostende der\n"
-	.string "Brücke! Da habe ich die\p"
-	.string "Spur gesehen.$"
-
-Quellgrund_EventScript_Freund_3:
-	msgbox Quellgrund_Text_Freund_3, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Freund_3:
-	.string "Zur Station! Zeig der\n"
-	.string "Assistentin, was du am\p"
-	.string "Bach entdeckt hast.$"
-
-Quellgrund_EventScript_Freund_4:
-	msgbox Quellgrund_Text_Freund_4, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Freund_4:
-	.string "Mein erster Eintrag im\n"
-	.string "Feldbuch! Und dein Name\p"
-	.string "steht gleich neben meinem.$"
-
-Quellgrund_EventScript_Bruecke::
-	goto_if_ge VAR_QUELLGRUND_SURVEY, 4, Quellgrund_EventScript_Bruecke_4
-	goto_if_ge VAR_QUELLGRUND_SURVEY, 3, Quellgrund_EventScript_Bruecke_3
-	goto_if_ge VAR_QUELLGRUND_SURVEY, 2, Quellgrund_EventScript_Bruecke_2
-	msgbox Quellgrund_Text_Bruecke_0, MSGBOX_SIGN
-	end
-
-Quellgrund_Text_Bruecke_0:
-	.string "ALTE BACHBRÜCKE\n"
-	.string "Nach Westen zur Station\p"
-	.string "und zum Quellwald.$"
-
-Quellgrund_EventScript_Bruecke_2:
+Quellgrund_Spur::
+	goto_if_ge VAR_QUELLGRUND_SURVEY, 3, Quellgrund_Weg
+	goto_if_lt VAR_QUELLGRUND_SURVEY, 2, Quellgrund_Schild
 	setvar VAR_QUELLGRUND_SURVEY, 3
-	msgbox Quellgrund_Text_Bruecke_2, MSGBOX_SIGN
+	playse SE_PIN
+	msgbox Quellgrund_Text_Fuss, MSGBOX_SIGN
+	end
+Quellgrund_Weg:
+	msgbox Quellgrund_Text_Regen, MSGBOX_SIGN
+	end
+Quellgrund_Schild:
+	msgbox Quellgrund_Text_Wegweiser, MSGBOX_SIGN
 	end
 
-Quellgrund_Text_Bruecke_2:
-	.string "Im Lehm unter dem Schild\n"
-	.string "siehst du zwei kleine\p"
-	.string "Abdrücke vor jedem großen.\n"
-	.string "Die Spur führt zum Wald!\p"
-	.string "Berichte der Assistentin\n"
-	.string "in der Station davon.$"
+Quellgrund_Text_Station:
+	.string "Forschungsstation am Bach.\n"
+	.string "Ab hier nach Westen zum\p"
+	.string "Quellwald.$"
 
-Quellgrund_EventScript_Bruecke_3:
-	msgbox Quellgrund_Text_Bruecke_3, MSGBOX_SIGN
-	end
+Quellgrund_Text_Norden:
+	.string "Quellpfad nach Mühlsteg.\n"
+	.string "Folge den hellen Steinen.$"
 
-Quellgrund_Text_Bruecke_3:
-	.string "Zwei kleine Abdrücke vor\n"
-	.string "jedem großen. Ab zur\p"
-	.string "Forschungsstation!$"
+Quellgrund_Text_Wacht:
+	.string "Ohne Partner darfst du\n"
+	.string "hier noch nicht hoch.\p"
+	.string "Wacholder ist im\n"
+	.string "Quellwald.$"
 
-Quellgrund_EventScript_Bruecke_4:
-	msgbox Quellgrund_Text_Bruecke_4, MSGBOX_SIGN
-	end
+Quellgrund_Text_Karl:
+	.string "Mein Vater hat den Steg\n"
+	.string "gebaut. An der linken\p"
+	.string "Bohle erkennst du noch\n"
+	.string "seine Säge.$"
 
-Quellgrund_Text_Bruecke_4:
-	.string "Der Regen hat die Spuren\n"
-	.string "fast verwischt.$"
+Quellgrund_Text_Lale:
+	.string "Du bist ja schon auf den\n"
+	.string "Beinen. Dein Freund war\p"
+	.string "vor Sonnenaufgang hier.$"
 
-Quellgrund_EventScript_Station::
-	msgbox Quellgrund_Text_Station_0, MSGBOX_SIGN
-	end
+Quellgrund_Text_Ida:
+	.string "Bei klarem Wetter sehe ich\n"
+	.string "die Türme von Hohenfels.$"
 
-Quellgrund_Text_Station_0:
-	.string "FORSCHUNGSSTATION\n"
-	.string "Feldnotizen bitte bei der\p"
-	.string "Assistentin abgeben.$"
+Quellgrund_Text_Tom:
+	.string "Hinter Mühlsteg wechselt\n"
+	.string "der Wind. Da hilft kein\p"
+	.string "Schirm.$"
 
-Quellgrund_EventScript_Waldweg::
-	msgbox Quellgrund_Text_Waldweg_0, MSGBOX_SIGN
-	end
-
-Quellgrund_Text_Waldweg_0:
-	.string "QUELLWALD\n"
-	.string "Dem Weg nach Westen\p"
-	.string "folgen.$"
-
-Quellgrund_EventScript_Nordweg::
-	msgbox Quellgrund_Text_Nordweg_0, MSGBOX_SIGN
-	end
-
-Quellgrund_Text_Nordweg_0:
-	.string "QUELLPFAD\n"
-	.string "Wegen Steinschlag\p"
-	.string "gesperrt.$"
-
-Quellgrund_EventScript_Karl::
-	msgbox Quellgrund_Text_Karl_0, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Karl_0:
-	.string "Den ersten Balken der\n"
-	.string "Brücke habe ich mit meinem\p"
-	.string "Vater gelegt.$"
-
-Quellgrund_EventScript_Lale::
-	msgbox Quellgrund_Text_Lale_0, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Lale_0:
-	.string "Deine Mutter hat dir noch\n"
-	.string "etwas eingepackt. Sie tut\p"
-	.string "nur so, als wäre es wenig.$"
-
-Quellgrund_EventScript_Ida::
-	msgbox Quellgrund_Text_Ida_0, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Ida_0:
-	.string "Vom Dach aus kann ich im\n"
-	.string "Winter die Lichter von\p"
-	.string "Hohenfels sehen.$"
-
-Quellgrund_EventScript_Tom::
-	msgbox Quellgrund_Text_Tom_0, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Tom_0:
-	.string "Der Nordweg ist dicht. Ich\n"
-	.string "komme gerade vom Hang.$"
-
-Quellgrund_EventScript_Selma::
-	msgbox Quellgrund_Text_Selma_0, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Selma_0:
-	.string "Als der Bach zufror, sind\n"
-	.string "wir bis zur Station\p"
+Quellgrund_Text_Selma:
+	.string "Im Winter sind wir auf dem\n"
+	.string "Bach bis zur Station\p"
 	.string "geschlittert.$"
 
-Quellgrund_EventScript_Milo::
-	msgbox Quellgrund_Text_Milo_0, MSGBOX_NPC
-	end
+Quellgrund_Text_Milo:
+	.string "Hörst du meine Schritte?\n"
+	.string "Mist. Noch mal.$"
 
-Quellgrund_Text_Milo_0:
-	.string "Ich übe leise gehen. Hörst\n"
-	.string "du mich noch?$"
-
-Quellgrund_EventScript_Pia::
-	msgbox Quellgrund_Text_Pia_0, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Pia_0:
-	.string "Wenn du mal in der Arena\n"
+Quellgrund_Text_Pia:
+	.string "Wenn du in der Arena\n"
 	.string "stehst, ruf vorher an!$"
 
-Quellgrund_EventScript_Ben::
-	msgbox Quellgrund_Text_Ben_0, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Ben_0:
+Quellgrund_Text_Ben:
 	.string "Kein einziger Biss. Aber\n"
 	.string "mein Brot ist weg.$"
 
-Quellgrund_EventScript_Rosa::
-	msgbox Quellgrund_Text_Rosa_0, MSGBOX_NPC
-	end
+Quellgrund_Text_Rosa:
+	.string "Am Bach darf man auch\n"
+	.string "einfach mal sitzen.$"
 
-Quellgrund_Text_Rosa_0:
-	.string "Vor Sonnenaufgang gehört\n"
-	.string "die Brücke den Tieren.$"
-
-Quellgrund_EventScript_Jan::
-	msgbox Quellgrund_Text_Jan_0, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Jan_0:
+Quellgrund_Text_Jan:
 	.string "Früher stand das Dorf\n"
 	.string "näher am Wasser. Dann kam\p"
 	.string "das Hochwasser.$"
 
-Quellgrund_EventScript_Kira::
-	msgbox Quellgrund_Text_Kira_0, MSGBOX_NPC
-	end
-
-Quellgrund_Text_Kira_0:
+Quellgrund_Text_Kira:
 	.string "Ich sammle Steine, die\n"
-	.string "aussehen wie Berge. Der\p"
-	.string "hier ist fast perfekt.$"
+	.string "aussehen wie Berge.$"
+
+Quellgrund_Text_Steine:
+	.string "Ich hatte nur zwei Steine\n"
+	.string "dabei. Der nächste wäre\p"
+	.string "ein Apfel gewesen.\p"
+	.string "Am Steg sind wieder\n"
+	.string "Spuren. Wacholder ist\p"
+	.string "schon im Wald.\p"
+	.string "Über die Brücke, dann\n"
+	.string "immer nach links. Ich hole\p"
+	.string "mein Feldbuch.$"
+
+Quellgrund_Text_Schild:
+	.string "Am Ostufer. Direkt unter\n"
+	.string "dem Schild an der Brücke!$"
+
+Quellgrund_Text_Weiter:
+	.string "Du hast sie gefunden? Dann\n"
+	.string "schnell zurück zu\p"
+	.string "Wacholder in den Wald.$"
+
+Quellgrund_Text_Pass:
+	.string "Ich bleibe noch am Bach.\n"
+	.string "Du nimmst den Nordweg. Wir\p"
+	.string "sehen uns oben!$"
+
+Quellgrund_Text_Abend:
+	.string "Du hast ihn wirklich. Darf\n"
+	.string "ich ihn kurz halten? Nur\p"
+	.string "bis zur Brücke.$"
+
+Quellgrund_Text_Fuss:
+	.string "Zwei kleine Abdrücke vor\n"
+	.string "jedem großen. Hinter der\p"
+	.string "letzten Bohle liegen sie\n"
+	.string "nebeneinander.\p"
+	.string "Zurück zu Wacholder auf\n"
+	.string "die Lichtung!$"
+
+Quellgrund_Text_Regen:
+	.string "Der Regen füllt die\n"
+	.string "Abdrücke. Ein paar Tropfen\p"
+	.string "noch und alles ist glatt.$"
+
+Quellgrund_Text_Wegweiser:
+	.string "ALTE BACHBRÜCKE\p"
+	.string "Nach Westen zur Station\n"
+	.string "und zum Quellwald.$"

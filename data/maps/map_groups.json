@@ -135,7 +135,11 @@
     "Underwater_Route105",
     "Underwater_Route125",
     "Quellgrund",
-    "Quellwald"
+    "Quellwald",
+    "Quellpfad",
+    "Muehlsteg",
+    "Windgrat",
+    "Hohenfels"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
@@ -151,7 +155,17 @@
     "Quellgrund_Haus3",
     "Quellgrund_Haus4",
     "Quellgrund_Haus6",
-    "Quellgrund_Haus7"
+    "Quellgrund_Haus7",
+    "Muehlsteg_Haus",
+    "Muehlsteg_Laden",
+    "Muehlsteg_Muehle",
+    "Hohenfels_Heilhaus",
+    "Hohenfels_Markt",
+    "Hohenfels_Archiv",
+    "Hohenfels_Werkstatt",
+    "Hohenfels_West",
+    "Hohenfels_Ost",
+    "Hohenfels_Arena"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

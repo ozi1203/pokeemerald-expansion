@@ -860,11 +860,18 @@
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
-//       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
-//       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
+#define TRAINER_TAL_JON                    855
+#define TRAINER_TAL_INA                    856
+#define TRAINER_TAL_UDO                    857
+#define TRAINER_TAL_PIT                    858
+#define TRAINER_TAL_NELL                   859
+#define TRAINER_TAL_ARNE                   860
+#define TRAINER_TAL_KIM                    861
+#define TRAINER_TAL_OLE                    862
+#define TRAINER_TAL_MIRA                   863
 
-#define TRAINERS_COUNT_EMERALD     855
+// The last nine available trainer flags belong to the valley.
+#define TRAINERS_COUNT_EMERALD     864
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

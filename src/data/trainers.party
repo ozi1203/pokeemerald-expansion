@@ -16879,3 +16879,193 @@ Double Battle: No
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_TAL_JON ===
+Name: Jon
+Class: Youngster
+Pic: Youngster
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SENTRET
+Level: 4
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+
+SPECIES_CATERPIE
+Level: 4
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+
+=== TRAINER_TAL_INA ===
+Name: Ina
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BUDEW
+Level: 6
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_ABSORB
+- MOVE_GROWTH
+
+SPECIES_FLETCHLING
+Level: 6
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_PECK
+- MOVE_GROWL
+
+=== TRAINER_TAL_UDO ===
+Name: Udo
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ROGGENROLA
+Level: 7
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_TACKLE
+- MOVE_HARDEN
+
+SPECIES_BIDOOF
+Level: 6
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+
+=== TRAINER_TAL_PIT ===
+Name: Pit
+Class: Camper
+Pic: Camper
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SHINX
+Level: 8
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+
+SPECIES_SKIDDO
+Level: 8
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+
+=== TRAINER_TAL_NELL ===
+Name: Nell
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SWABLU
+Level: 9
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_PECK
+- MOVE_GROWL
+
+SPECIES_WOOPER
+Level: 9
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+
+=== TRAINER_TAL_ARNE ===
+Name: Arne
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_TIMBURR
+Level: 10
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_LOW_KICK
+- MOVE_POUND
+
+SPECIES_NOSEPASS
+Level: 10
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_ROCK_THROW
+- MOVE_TACKLE
+
+=== TRAINER_TAL_KIM ===
+Name: Kim
+Class: Lass
+Pic: Lass
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KLINK
+Level: 10
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_THUNDER_SHOCK
+- MOVE_VISE_GRIP
+- MOVE_CHARGE
+
+SPECIES_BRONZOR
+Level: 10
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_CONFUSION
+- MOVE_TACKLE
+- MOVE_CONFUSE_RAY
+
+=== TRAINER_TAL_OLE ===
+Name: Ole
+Class: Camper
+Pic: Camper
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ARON
+Level: 11
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_TACKLE
+- MOVE_METAL_CLAW
+- MOVE_HARDEN
+
+SPECIES_MAGNEMITE
+Level: 11
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_THUNDER_SHOCK
+- MOVE_TACKLE
+- MOVE_SUPERSONIC
+
+=== TRAINER_TAL_MIRA ===
+Name: Mira
+Class: Leader
+Pic: Leader Roxanne
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_FERROSEED
+Level: 11
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_TACKLE
+- MOVE_HARDEN
+- MOVE_PIN_MISSILE
+
+SPECIES_ARON
+Level: 12
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_HEADBUTT
+- MOVE_METAL_CLAW
+- MOVE_MUD_SLAP
+
+SPECIES_PAWNIARD
+Level: 13
+IVs: 5 HP / 5 Atk / 5 Def / 5 SpA / 5 SpD / 5 Spe
+- MOVE_FURY_CUTTER
+- MOVE_METAL_CLAW
+- MOVE_LEER

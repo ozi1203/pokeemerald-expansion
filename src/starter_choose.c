@@ -14,6 +14,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "starter_choose.h"
+#include "constants/flags.h"
 #include "strings.h"
 #include "task.h"
 #include "text.h"
@@ -349,9 +350,12 @@ static const struct SpriteTemplate sSpriteTemplate_StarterCircle =
 // .text
 u16 GetStarterPokemon(u16 chosenStarterId)
 {
-    if (chosenStarterId > STARTER_MON_COUNT)
-        chosenStarterId = 0;
-    return sStarterMon[chosenStarterId];
+    static const u16 partners[] = {
+        SPECIES_TURTWIG, SPECIES_FENNEKIN, SPECIES_PIPLUP, SPECIES_EEVEE, SPECIES_ROCKRUFF, SPECIES_ZORUA, SPECIES_RALTS, SPECIES_GOOMY, SPECIES_SNORUNT
+    };
+    if (!IS_FRLG && FlagGet(FLAG_SYS_POKEMON_GET) && chosenStarterId < ARRAY_COUNT(partners))
+        return partners[chosenStarterId];
+    return sStarterMon[chosenStarterId < STARTER_MON_COUNT ? chosenStarterId : 0];
 }
 
 static void VblankCB_StarterChoose(void)
