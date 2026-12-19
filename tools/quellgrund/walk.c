@@ -47,11 +47,19 @@ static void walk(int direction, int dest, int tx, int ty)
             status("Reached");
             return;
         }
-        tick(direction);
+        // Close a repeated conversation if the last confirm pressed A again.
+        tick(direction | (i % 12 == 0 ? 2 : 0));
     }
     status("Stopped");
     fprintf(stderr, "Expected map %d at (%d, %d)\n", dest, tx, ty);
     exit(1);
+}
+
+static void talk(void)
+{
+    // One A press, then page with B so a second conversation cannot start.
+    for (int i = 0; i < 12; ++i) tick(i < 4 ? CONFIRM : 0);
+    for (int i = 0; i < 720; ++i) tick(i % 12 < 5 ? 2 : 0);
 }
 
 static void visitForest(void)
@@ -96,10 +104,10 @@ int main(int argc, char **argv)
     walk(EAST, MAP_QUELLGRUND, 25, 25);
     walk(NORTH, MAP_QUELLGRUND, 25, 17);
     visitForest();
-    advance(800, 0);
+    talk();
     bridge();
     for (int i = 0; i < 15; ++i) tick(NORTH);
-    advance(600, 0);
+    talk();
     visitForest();
     for (int i = 0; i < 3000 && !gba->busRead8(gba, parties); ++i)
         tick(i % 12 < 5 ? CONFIRM : 0);
@@ -107,11 +115,53 @@ int main(int argc, char **argv)
     if (gba->busRead8(gba, parties) != 1) return 1;
     // Decline nickname, then advance the closing text.
     for (int i = 0; i < 850; ++i) tick(i % 12 < 5 ? 2 : 0);
-    advance(240, 0);
+    for (int i = 0; i < 120; ++i) tick(0);
     bridge();
     walk(EAST, MAP_QUELLGRUND, 25, 17);
     walk(NORTH, MAP_QUELLPFAD, 25, 51);
     status("Reached first route with partner");
+    // Take a walkable path outside tall grass and trainer sight lines.
+    walk(NORTH, MAP_QUELLPFAD, 25, 47);
+    walk(WEST, MAP_QUELLPFAD, 23, 47);
+    walk(NORTH, MAP_QUELLPFAD, 23, 43);
+    walk(WEST, MAP_QUELLPFAD, 12, 43);
+    walk(NORTH, MAP_QUELLPFAD, 12, 39);
+    walk(EAST, MAP_QUELLPFAD, 13, 39);
+    walk(NORTH, MAP_QUELLPFAD, 13, 36);
+    walk(EAST, MAP_QUELLPFAD, 15, 36);
+    walk(NORTH, MAP_QUELLPFAD, 15, 29);
+    walk(EAST, MAP_QUELLPFAD, 20, 29);
+    walk(NORTH, MAP_QUELLPFAD, 20, 26);
+    walk(EAST, MAP_QUELLPFAD, 22, 26);
+    walk(NORTH, MAP_QUELLPFAD, 22, 21);
+    walk(EAST, MAP_QUELLPFAD, 23, 21);
+    walk(NORTH, MAP_QUELLPFAD, 23, 14);
+    walk(EAST, MAP_QUELLPFAD, 26, 14);
+    walk(NORTH, MAP_QUELLPFAD, 26, 10);
+    walk(WEST, MAP_QUELLPFAD, 22, 10);
+    walk(NORTH, MAP_QUELLPFAD, 22, 4);
+    walk(EAST, MAP_QUELLPFAD, 25, 4);
+    walk(NORTH, MAP_QUELLPFAD, 25, 0);
+    walk(NORTH, MAP_MUEHLSTEG, 25, 0);
+    walk(NORTH, MAP_WINDGRAT, 25, 41);
+    walk(WEST, MAP_WINDGRAT, 17, 41);
+    walk(NORTH, MAP_WINDGRAT, 17, 16);
+    walk(WEST, MAP_WINDGRAT, 14, 16);
+    walk(NORTH, MAP_WINDGRAT, 14, 12);
+    walk(EAST, MAP_WINDGRAT, 15, 12);
+    walk(NORTH, MAP_WINDGRAT, 15, 4);
+    walk(EAST, MAP_WINDGRAT, 25, 4);
+    walk(NORTH, MAP_WINDGRAT, 25, 0);
+    walk(NORTH, MAP_HOHENFELS, 25, 26);
+    walk(WEST, MAP_HOHENFELS, 24, 26);
+    walk(NORTH, MAP_HOHENFELS, 24, 14);
+    walk(WEST, MAP_HOHENFELS, 23, 14);
+    walk(NORTH, MAP_HOHENFELS, 23, 12);
+    walk(WEST, MAP_HOHENFELS, 21, 12);
+    walk(NORTH, MAP_HOHENFELS, 21, 11);
+    walk(WEST, MAP_HOHENFELS, 19, 11);
+    walk(NORTH, MAP_HOHENFELS_ARENA, 9, 15);
+    status("Reached the arena");
     gba->deinit(gba);
     free(pixels);
     return 0;

@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Validate maps and chapter events
@@ -23,7 +23,7 @@ jobs:
           make -j4 -O all > /tmp/compile.log 2>&1 || { tail -100 /tmp/compile.log; exit 1; }
           tail -10 /tmp/compile.log
           test -s pokeemerald.gba
-      - name: Play a fresh save through the first route entrance in mGBA
+      - name: Walk from a new game to the arena in mGBA
         run: |
           sudo apt-get install -y --no-install-recommends libmgba-dev
           cc -O2 tools/quellgrund/walk.c -lmgba -o /tmp/walk

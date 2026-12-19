@@ -201,7 +201,7 @@ Quellwald_Text_Wald:
 	.string "die Bälle im Rucksack.$"
 
 Quellwald_Text_Lulu:
-	.string "In die Rinde geritzt: LULU\n"
+	.string "In den Stein geritzt: LULU\n"
 	.string "WAR HIER.\p"
 	.string "Darunter, viel kleiner:\n"
 	.string "Aber nur ganz kurz.$"

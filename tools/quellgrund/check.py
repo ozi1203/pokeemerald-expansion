@@ -147,6 +147,97 @@ def check_story(scripts):
     require("setflag FLAG_BADGE01_GET" in win and "setvar VAR_TAL_JOURNAL, 1" in win, "Chapter")
 
 
+def check_progression(scripts):
+    """Trace branching instructions. Inject menu choices and battle outcomes.
+    The actual engine handles rendering, movement, inventory capacity and battle AI.
+    """
+    import operator
+    from itertools import product
+
+    code = [line.strip() for line in scripts.splitlines() if line.strip()]
+    labels = {line.rstrip(":"): i for i, line in enumerate(code) if line.endswith(":")}
+    comparisons = {"eq": operator.eq, "lt": operator.lt, "ge": operator.ge, "ne": operator.ne}
+
+    def visit(label, answers=(), win=True):
+        pc = labels[label]
+        answer = iter(answers)
+        result = {}
+        for step in range(250):
+            pc += 1
+            if code[pc].endswith(":"):
+                continue
+            command, *args = code[pc].replace(",", "").split()
+            if command == "end":
+                return result
+            if command == "goto":
+                pc = labels[args[0]]
+            elif command.startswith("goto_if_"):
+                test = command[8:]
+                if test in ("defeated", "set", "not_defeated"):
+                    jump = (args[0] in flags) != (test == "not_defeated")
+                else:
+                    value = args[1]
+                    jump = comparisons[test](state.get(args[0], 0), int(value) if value.isdigit() else value)
+                if jump:
+                    pc = labels[args[-1]]
+            elif command == "setvar":
+                state[args[0]] = int(args[1])
+            elif command == "addvar":
+                state[args[0]] = state.get(args[0], 0) + int(args[1])
+            elif command == "setflag":
+                flags.add(args[0])
+                result[args[0]] = True
+            elif command == "multichoicegrid" or (command == "msgbox" and args[-1] == "MSGBOX_YESNO"):
+                state["VAR_RESULT"] = next(answer)
+            elif command == "givemon":
+                result["partner"] = args[0]
+                state["VAR_RESULT"] = "MON_GIVEN_TO_PARTY"
+            elif command == "trainerbattle_single":
+                result["battle"] = args[0]
+                if not win:
+                    return result
+                flags.add(args[0])
+                if len(args) > 3:
+                    pc = labels[args[3]]
+        raise ValueError(f"Possible loop in {label}")
+
+    partners = set()
+    for i in range(9):
+        state, flags = {}, set()
+        professor = "Quellwald_Wacholder"
+        visit("Quellgrund_Spur")
+        visit(professor)
+        require(state["VAR_QUELLGRUND_SURVEY"] == 2, "Early access")
+        visit("Quellgrund_Spur")
+        visit(professor, [i, "NO", 127])
+        require("FLAG_SYS_POKEMON_GET" not in flags, "Choice cancellation")
+        partners.add(visit(professor, [i, "YES", "NO"])["partner"])
+        require(state["VAR_STARTER_MON"] == i and "FLAG_SYS_POKEMON_GET" in flags, "Choice")
+        require("partner" not in visit(professor), "Repeated gift")
+    require(len(partners) == 9, "Duplicate choice")
+
+    arena = "Hohenfels_Arena_"
+    badge = "FLAG_BADGE01_GET"
+    solutions = []
+    for kim, ole, sequence in product([False, True], [False, True], product(range(3), repeat=3)):
+        flags, state = set(), {}
+        if kim:
+            visit(arena + "KIM")
+        if ole:
+            visit(arena + "OLE")
+        for key in sequence:
+            visit(arena + "Klang" + str(key))
+        outcome = visit(arena + "Mira", win=False)
+        require(badge not in flags, "Badge on defeat")
+        if "battle" in outcome:
+            require(kim and ole, "Skipped trial")
+            solutions.append(sequence)
+            require(badge in visit(arena + "Mira") and state["VAR_TAL_JOURNAL"] == 1, "Retry")
+            require(badge not in visit(arena + "Mira"), "Repeated reward")
+    require(solutions == [(0, 2, 1)], "Unexpected arena solution")
+    print("OK: 9 choices with cancellation and 108 simulated arena paths")
+
+
 def main():
     groups = json.loads(read("data/maps/map_groups.json"))
     names = [name for key in groups["group_order"] for name in groups[key]
@@ -167,6 +258,7 @@ def main():
             require(e["script"] == "EventScript_PC" or e["script"] + "::" in script, e["script"])
     check_world(maps, layouts)
     check_story(scripts)
+    check_progression(scripts)
     counts = [sum(len(m[k]) for m in maps.values()) for k in ("object_events", "warp_events")]
     print(f"OK: {len(maps)} maps, {counts[0]} objects, {counts[1]} warps, 9 partners and first badge")
 
