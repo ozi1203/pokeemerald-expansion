@@ -9396,7 +9396,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Quellgrund_Station/border.bin",
       "blockdata_filepath": "data/layouts/Quellgrund_Station/map.bin",
       "layout_version": "emerald"
@@ -9407,7 +9407,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Quellgrund_Home/border.bin",
       "blockdata_filepath": "data/layouts/Quellgrund_Home/map.bin",
       "layout_version": "emerald"
@@ -9418,7 +9418,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Quellgrund_Home_2F/border.bin",
       "blockdata_filepath": "data/layouts/Quellgrund_Home_2F/map.bin",
       "layout_version": "emerald"
@@ -9429,7 +9429,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Quellgrund_Haus1/border.bin",
       "blockdata_filepath": "data/layouts/Quellgrund_Haus1/map.bin",
       "layout_version": "emerald"
@@ -9440,7 +9440,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Quellgrund_Haus2/border.bin",
       "blockdata_filepath": "data/layouts/Quellgrund_Haus2/map.bin",
       "layout_version": "emerald"
@@ -9451,7 +9451,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Quellgrund_Haus3/border.bin",
       "blockdata_filepath": "data/layouts/Quellgrund_Haus3/map.bin",
       "layout_version": "emerald"
@@ -9462,7 +9462,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Quellgrund_Haus4/border.bin",
       "blockdata_filepath": "data/layouts/Quellgrund_Haus4/map.bin",
       "layout_version": "emerald"
@@ -9473,7 +9473,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Quellgrund_Haus6/border.bin",
       "blockdata_filepath": "data/layouts/Quellgrund_Haus6/map.bin",
       "layout_version": "emerald"
@@ -9484,7 +9484,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Quellgrund_Haus7/border.bin",
       "blockdata_filepath": "data/layouts/Quellgrund_Haus7/map.bin",
       "layout_version": "emerald"
@@ -9495,7 +9495,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Muehlsteg_Haus/border.bin",
       "blockdata_filepath": "data/layouts/Muehlsteg_Haus/map.bin",
       "layout_version": "emerald"
@@ -9506,7 +9506,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Muehlsteg_Laden/border.bin",
       "blockdata_filepath": "data/layouts/Muehlsteg_Laden/map.bin",
       "layout_version": "emerald"
@@ -9517,7 +9517,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Muehlsteg_Muehle/border.bin",
       "blockdata_filepath": "data/layouts/Muehlsteg_Muehle/map.bin",
       "layout_version": "emerald"
@@ -9528,7 +9528,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Hohenfels_Heilhaus/border.bin",
       "blockdata_filepath": "data/layouts/Hohenfels_Heilhaus/map.bin",
       "layout_version": "emerald"
@@ -9539,7 +9539,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Hohenfels_Markt/border.bin",
       "blockdata_filepath": "data/layouts/Hohenfels_Markt/map.bin",
       "layout_version": "emerald"
@@ -9550,7 +9550,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Hohenfels_Archiv/border.bin",
       "blockdata_filepath": "data/layouts/Hohenfels_Archiv/map.bin",
       "layout_version": "emerald"
@@ -9561,7 +9561,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Hohenfels_Werkstatt/border.bin",
       "blockdata_filepath": "data/layouts/Hohenfels_Werkstatt/map.bin",
       "layout_version": "emerald"
@@ -9572,7 +9572,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Hohenfels_West/border.bin",
       "blockdata_filepath": "data/layouts/Hohenfels_West/map.bin",
       "layout_version": "emerald"
@@ -9583,7 +9583,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_TalBase",
-      "secondary_tileset": "gTileset_TalDetail",
+      "secondary_tileset": "gTileset_TalRoom",
       "border_filepath": "data/layouts/Hohenfels_Ost/border.bin",
       "blockdata_filepath": "data/layouts/Hohenfels_Ost/map.bin",
       "layout_version": "emerald"

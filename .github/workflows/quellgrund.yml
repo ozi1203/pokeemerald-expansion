@@ -1,7 +1,7 @@
 name: Quellgrund
 on:
   push:
-    branches: ['quellgrund/v0.4']
+    branches: ['quellgrund/entwurf-gebaeude']
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,7 @@ jobs:
           make -j4 -O all > /tmp/compile.log 2>&1 || { tail -100 /tmp/compile.log; exit 1; }
           tail -10 /tmp/compile.log
           test -s pokeemerald.gba
-      - name: Walk from a new game to the arena in mGBA
+      - name: Visit the clinic, market and arena in mGBA
         run: |
           sudo apt-get install -y --no-install-recommends libmgba-dev
           cc -O2 tools/quellgrund/walk.c -lmgba -o /tmp/walk

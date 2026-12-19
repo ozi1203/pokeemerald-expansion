@@ -3043,3 +3043,5 @@ const u32 gTilesetTiles_General_Frlg[] = INCGFX_U32("data/tilesets/primary/gener
 static const u32 sTalBase[] = INCBIN_U32("data/tilesets/quellgrund/base.bin");
 static const u32 sTalDetail[] = INCBIN_U32("data/tilesets/quellgrund/detail.bin");
 static const u16 sTalPalette[] ALIGNED(4) = INCBIN_U16("data/tilesets/quellgrund/palette.bin");
+static const u32 sTalRoom[] = INCBIN_U32("data/tilesets/quellgrund/room.bin");
+static const u16 sTalRoomPalette[] ALIGNED(4) = INCBIN_U16("data/tilesets/quellgrund/room_palette.bin");

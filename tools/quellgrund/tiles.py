@@ -349,4 +349,10 @@ def export(root):
         (d/(k+'.bin')).write_bytes(b''.join(tiles[i:i+512]).ljust(16384,b'\0'))
         (d/(k+'_blocks.bin')).write_bytes(b''.join(struct.pack('<8H',*a) for a,b in metas[i:i+512]).ljust(8192,b'\0'))
         (d/(k+'_behavior.bin')).write_bytes(b''.join(struct.pack('<H',b) for a,b in metas[i:i+512]).ljust(1024,b'\0'))
-if __name__=='__main__':export(Path(__file__).resolve().parents[2])
+if __name__ == "__main__":
+    import subprocess
+    from shutil import which
+    if not which("node"):
+        raise SystemExit("Install Node.js before regenerating architecture and tiles.")
+    export(Path(__file__).resolve().parents[2])
+    subprocess.run(["node", str(Path(__file__).with_name("architecture.mjs"))], check=True)

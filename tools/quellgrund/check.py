@@ -41,7 +41,7 @@ def words(path):
 
 def check_world(maps, layouts):
     """Check all entrances from their walkable side, with NPCs in place."""
-    attrs = sum((words("data/tilesets/quellgrund/" + k + "_behavior.bin")
+    outside_attrs = sum((words("data/tilesets/quellgrund/" + k + "_behavior.bin")
                  for k in ("base", "detail")), [])
     by_id = {m["id"]: m for m in maps.values()}
     graph = {name: set() for name in maps}
@@ -49,6 +49,8 @@ def check_world(maps, layouts):
     seen = {}
     for name, m in maps.items():
         layout = layouts[m["layout"]]
+        attrs = (outside_attrs[:512] + words("data/tilesets/quellgrund/room_behavior.bin")
+                 if layout["secondary_tileset"] == "gTileset_TalRoom" else outside_attrs)
         w, h = layout["width"], layout["height"]
         tiles = words(layout["blockdata_filepath"])
         require(len(tiles) == w * h, name)

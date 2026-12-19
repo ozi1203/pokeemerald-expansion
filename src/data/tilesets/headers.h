@@ -1569,3 +1569,16 @@ const struct Tileset gTileset_TalDetail =
     .metatileAttributes = sTalDetailBehavior,
     .callback = NULL,
 };
+static const u16 sTalRoomBlocks[] = INCBIN_U16("data/tilesets/quellgrund/room_blocks.bin");
+static const u16 sTalRoomBehavior[] = INCBIN_U16("data/tilesets/quellgrund/room_behavior.bin");
+
+const struct Tileset gTileset_TalRoom =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = sTalRoom,
+    .palettes = (const u16 (*)[16])sTalRoomPalette,
+    .metatiles = sTalRoomBlocks,
+    .metatileAttributes = sTalRoomBehavior,
+    .callback = NULL,
+};
