@@ -133,14 +133,25 @@
     "Underwater_Route128",
     "Underwater_Route129",
     "Underwater_Route105",
-    "Underwater_Route125"
+    "Underwater_Route125",
+    "Quellgrund",
+    "Quellwald"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
     "LittlerootTown_BrendansHouse_2F",
     "LittlerootTown_MaysHouse_1F",
     "LittlerootTown_MaysHouse_2F",
-    "LittlerootTown_ProfessorBirchsLab"
+    "LittlerootTown_ProfessorBirchsLab",
+    "Quellgrund_Station",
+    "Quellgrund_Home",
+    "Quellgrund_Home_2F",
+    "Quellgrund_Haus1",
+    "Quellgrund_Haus2",
+    "Quellgrund_Haus3",
+    "Quellgrund_Haus4",
+    "Quellgrund_Haus6",
+    "Quellgrund_Haus7"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

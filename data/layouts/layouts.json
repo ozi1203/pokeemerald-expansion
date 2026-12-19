@@ -9323,6 +9323,28 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_QUELLGRUND",
+      "name": "Quellgrund_Layout",
+      "width": 48,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Quellgrund/border.bin",
+      "blockdata_filepath": "data/layouts/Quellgrund/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_QUELLWALD",
+      "name": "Quellwald_Layout",
+      "width": 30,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/Quellwald/border.bin",
+      "blockdata_filepath": "data/layouts/Quellwald/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
