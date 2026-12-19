@@ -66,7 +66,9 @@ Windgrat_Glocke::
 	playse SE_NOTE_G
 	delay 20
 	playse SE_NOTE_C_HIGH
+	goto_if_ge VAR_TAL_BELL, 1, Windgrat_Echo
 	setvar VAR_TAL_BELL, 1
+Windgrat_Echo:
 	msgbox Windgrat_Text_Echo, MSGBOX_SIGN
 	end
 

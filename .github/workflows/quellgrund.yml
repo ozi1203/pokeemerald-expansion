@@ -12,9 +12,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Validate maps and chapter events
+        run: python3 tools/quellgrund/check.py
       - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev
       - name: Build Emerald
-        run: make -j4 -O all && test -s pokeemerald.gba
+        run: |
+          make -j4 -O all > /tmp/compile.log 2>&1 || { tail -100 /tmp/compile.log; exit 1; }
+          tail -10 /tmp/compile.log
+          test -s pokeemerald.gba
+      - name: Play a fresh save through the first route entrance in mGBA
+        run: |
+          sudo apt-get install -y --no-install-recommends libmgba-dev
+          cc -O2 tools/quellgrund/walk.c -lmgba -o /tmp/walk
+          arm-none-eabi-nm pokeemerald.elf > /tmp/valley-symbols
+          symbol() { awk -v label="$1" '$3==label {print $1}' /tmp/valley-symbols; }
+          timeout 120 /tmp/walk pokeemerald.gba "$(symbol gSaveBlock1Ptr)" "$(symbol gPartiesCount)" "$(symbol gMain)"

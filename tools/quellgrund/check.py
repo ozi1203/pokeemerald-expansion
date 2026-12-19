@@ -3,7 +3,6 @@ import json
 import re
 import struct
 from pathlib import Path
-from itertools import product
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -36,73 +35,125 @@ def flood(start, allowed):
     return seen
 
 
-def check_walk(m, layout):
-    # Static passability only. Does not emulate tile behaviours or moving NPCs.
-    name = m["name"]
-    width, height = layout["width"], layout["height"]
-    data = (ROOT / layout["blockdata_filepath"]).read_bytes()
-    tiles = struct.unpack(f"<{width * height}H", data)
-    grid = {(n % width, n // width): tile for n, tile in enumerate(tiles)}
-    outside = name in ("Quellgrund", "Quellwald")
-    floor = {p for p, t in grid.items() if not (t & 0xC00)
-             and (not outside or (t >> 12) == 3)}
-    npcs = {position(e) for e in m["object_events"]}
-    entries = [position(e) for e in m["warp_events"]]
-    require(len(npcs) == len(m["object_events"]) and npcs <= floor,
-            f"{name}: overlapping or blocked NPCs {npcs - floor}")
-    require(len(set(entries)) == len(entries) and not (set(entries) & npcs),
-            f"{name}: overlapping warps")
-    allowed = floor - npcs
-    if name == "Quellgrund":
-        start = (32, 33)
-        require(len(entries) == 8, "Missing village door")
-        require(all((grid[p] & 0x3FF) in (0x248, 0x249) for p in entries),
-                "Door warp is not on a door")
-        entries = [(x, y + 1) for x, y in entries] + [(0, 22)]
-    elif name == "Quellwald":
-        start = (29, 22)
-    else:
-        start = entries[0]
-    seen = flood(start, allowed)
-    require(set(entries) <= seen, f"{name}: unreachable warps {set(entries) - seen}")
-    for e in m["object_events"] + m["bg_events"]:
-        require(position(e) in grid and adjacent(position(e)) & seen,
-                f"{name}: unreachable {e['script']}")
+def words(path):
+    return [t[0] for t in struct.iter_unpack("<H", (ROOT / path).read_bytes())]
 
 
-def check_survey(script):
-    # Follow the restricted goto/setvar subset used by the prologue dialogues.
-    blocks = dict(re.findall(r"^(\w+)::?\n((?:\t[^\n]*\n)+)", script, re.M))
-    actors = ["Quellgrund_EventScript_Freund", "Quellwald_EventScript_Wacholder",
-              "Quellgrund_EventScript_Bruecke", "Quellgrund_Station_EventScript_Assistenz"]
+def check_world(maps, layouts):
+    """Check all entrances from their walkable side, with NPCs in place."""
+    attrs = sum((words("data/tilesets/quellgrund/" + k + "_behavior.bin")
+                 for k in ("base", "detail")), [])
+    by_id = {m["id"]: m for m in maps.values()}
+    graph = {name: set() for name in maps}
+    edges = {}
+    seen = {}
+    for name, m in maps.items():
+        layout = layouts[m["layout"]]
+        w, h = layout["width"], layout["height"]
+        tiles = words(layout["blockdata_filepath"])
+        require(len(tiles) == w * h, name)
+        grid = {(n % w, n // w): tile for n, tile in enumerate(tiles)}
+        floor = {p for p, t in grid.items() if not (t & 0xC00)}
+        actors = {position(e) for e in m["object_events"]}
+        require(len(actors) == len(m["object_events"]) and actors <= floor,
+                f"{name}: blocked or overlapping NPCs {actors - floor}")
+        warps = m["warp_events"]
+        doors = {position(e) for e in warps}
+        require(len(doors) == len(warps) and doors <= floor - actors, name + " warps")
+        walkable = floor - actors - doors
+        outside = m["map_type"] != "MAP_TYPE_INDOOR"
+        targets = set()
+        for e in warps:
+            dest = by_id[e["dest_map"]]
+            graph[name].add(dest["name"])
+            back = dest["warp_events"][int(e["dest_warp_id"])]
+            require(back["dest_map"] == m["id"], name + " wrong return map")
+            if outside:
+                require(warps[int(back["dest_warp_id"])] == e, name + " return door")
+            x, y = position(e)
+            behavior = attrs[grid[x, y] & 1023] & 255
+            require(behavior == (96 if outside else 101 if y == h - 1 else 97),
+                    f"{name}: wrong warp type at {(x, y)}")
+            targets.add((x, y - 1 if y == h - 1 else y + 1))
+        if name == "Quellgrund_Home_2F":
+            targets.add((4, 5))
+        if name in ("Quellpfad", "Windgrat"):
+            require(any(attrs[grid[p] & 1023] == 2 for p in walkable), name + " grass")
+        sides = {"up": [(x, 0) for x in range(w)], "down": [(x, h-1) for x in range(w)],
+                 "left": [(0, y) for y in range(h)], "right": [(w-1, y) for y in range(h)]}
+        connections = {c["direction"]: c for c in m["connections"] or []}
+        if name == "Quellgrund":
+            blocked = flood((21, 25), walkable)
+            require(not blocked.intersection(sides["up"]) and (0, 17) in blocked,
+                    "Before choosing a partner only the forest should be open")
+            gate = next(e for e in m["object_events"] if e["flag"] == "FLAG_SYS_POKEMON_GET")
+            walkable.add(position(gate))
+        for side, line in sides.items():
+            openings = {i for i, p in enumerate(line) if p in walkable}
+            require(bool(openings) == (side in connections), f"{name}: {side} edge")
+            if openings:
+                c = connections[side]
+                other = by_id[c["map"]]["name"]
+                graph[name].add(other)
+                require(c["offset"] == 0, name + " offset")
+                edges[name, other] = (side, openings)
+                targets.update(line[i] for i in openings)
+        seen[name] = flood(min(targets), walkable)
+        require(targets <= seen[name], f"{name}: unreachable {targets - seen[name]}")
+        for e in m["object_events"] + m["bg_events"]:
+            require(position(e) in grid and adjacent(position(e)) & seen[name],
+                    f"{name}: cannot interact with {e['script']}")
+    opposite = {"up": "down", "left": "right", "down": "up", "right": "left"}
+    for (name, other), (side, openings) in edges.items():
+        require(edges[other, name] == (opposite[side], openings), name + " seam")
+    visited, stack = set(), ["Quellgrund_Home_2F"]
+    while stack:
+        name = stack.pop()
+        visited.add(name)
+        stack.extend(graph[name] - visited)
+    require(visited == set(maps), f"Disconnected maps {set(maps) - visited}")
+    heals = json.loads(read("src/data/heal_locations.json"))["heal_locations"]
+    for heal in heals:
+        if heal["map"] in by_id:
+            require(position(heal) in seen[by_id[heal["map"]]["name"]], heal["id"])
 
-    def visit(actor, stage):
-        for command in blocks[actor].splitlines():
-            args = command.strip().replace(",", "").split()
-            if args[0] == "goto_if_ge":
-                require(args[1] == "VAR_QUELLGRUND_SURVEY", actor)
-                if stage >= int(args[2]):
-                    return visit(args[3], stage)
-            elif args[0] == "setvar":
-                require(args[1] == "VAR_QUELLGRUND_SURVEY", actor)
-                stage = int(args[2])
-            elif args[0] == "msgbox":
-                require(args[1] in blocks, args[1])
-                return stage
-        raise ValueError(actor)
 
-    for index, stage in product(range(4), range(5)):
-        expected = max(stage, index + 1) if index < 2 or stage == index else stage
-        require(visit(actors[index], stage) == expected, f"Survey {index}, stage {stage}")
+def check_story(scripts):
+    labels = re.findall(r"^(\w+)::?", scripts, re.M)
+    require(len(labels) == len(set(labels)), "Duplicate label")
+    for dest in re.findall(r"^\s*(?:msgbox |message |goto |goto_if_\w+ .*?, )(\w+)(?:, MSGBOX_\w+)?$", scripts, re.M):
+        require(dest in labels, "Missing script " + dest)
+    require("MAP_NUM(MAP_QUELLGRUND_HOME_2F), WARP_ID_NONE, 4, 5" in read("src/new_game.c"), "Spawn")
+    options = re.findall(r"goto_if_eq VAR_RESULT, (\d), Quellwald_Wahl(\d)", scripts)
+    require(options == [(str(k), str(k)) for k in range(9)], "Starter selection")
+    cohort = set()
+    for i in range(9):
+        branch = scripts.split(f"Quellwald_Wahl{i}::")[1].split("goto Quellwald_Partner")[0]
+        mon = re.search(r"showmonpic (SPECIES_\w+)", branch)[1]
+        cohort.add(mon)
+        for part in ["playmoncry " + mon, "MSGBOX_YESNO", "Quellwald_Zurueck", "givemon " + mon,
+                     "MON_GIVEN_TO_PARTY", "setvar VAR_STARTER_MON, " + str(i)]:
+            require(part in branch, f"Partner {i}: {part}")
+    require(len(cohort) == 9, "Duplicate partners")
+    opponents = re.findall(r"trainerbattle_single (TRAINER_TAL_\w+)", scripts)
+    teams = read("src/data/trainers.party")
+    require(len(set(opponents)) == 9 and all(f"=== {t} ===" in teams for t in opponents), "Teams")
+    for i in range(3):
+        part = scripts.split(f"Hohenfels_Arena_Klang{i}::")[1].split("addvar VAR_TAL_CHIMES, 1")[0]
+        require(all("goto_if_not_defeated TRAINER_TAL_" + k in part for k in ["KIM", "OLE"]), "Trial")
+    require(sorted(re.findall(r"goto_if_ne VAR_TAL_CHIMES, (\d),", scripts)) == ["0","1","2"], "Bells")
+    require("goto_if_lt VAR_TAL_CHIMES, 3" in scripts and "goto_if_set FLAG_BADGE01_GET, Hohenfels_Arena_Nachher" in scripts, "Leader")
+    win = scripts.split("Hohenfels_Arena_Sieg::")[1].split("releaseall")[0]
+    require("setflag FLAG_BADGE01_GET" in win and "setvar VAR_TAL_JOURNAL, 1" in win, "Chapter")
 
 
 def main():
     groups = json.loads(read("data/maps/map_groups.json"))
     names = [name for key in groups["group_order"] for name in groups[key]
-             if name.startswith(("Quellgrund", "Quellwald"))]
+             if name.startswith(("Quell", "Windgrat", "Hohenfels", "Muehlsteg"))]
     maps = {name: json.loads(read(f"data/maps/{name}/map.json")) for name in names}
     by_id = {m["id"]: m for m in maps.values()}
-    require(len(names) == len(by_id) == 11, "Missing or duplicate maps")
+    require(len(names) == len(by_id) == 25, "Missing or duplicate maps")
     layouts = {l["id"]: l for l in json.loads(read("data/layouts/layouts.json"))["layouts"]}
     includes = read("data/event_scripts.s")
     scripts = ""
@@ -113,32 +164,11 @@ def main():
         scripts += script + "\n"
         require(m["name"] == name and f"{name}_MapScripts::" in script, name)
         for e in m["object_events"] + m["bg_events"]:
-            require(e["script"] + "::" in script, e["script"])
-        for e in m["warp_events"]:
-            dest = by_id[e["dest_map"]]
-            index = int(e["dest_warp_id"])
-            require(0 <= index < len(dest["warp_events"]), f"{name}: invalid warp")
-            back = dest["warp_events"][index]
-            require(back["dest_map"] == m["id"], f"{name}: wrong return map")
-            # Two adjacent indoor exit tiles can share the same exterior door.
-            if name == "Quellgrund":
-                require(m["warp_events"][int(back["dest_warp_id"])] == e, "Wrong door")
-        check_walk(m, layouts[m["layout"]])
-    for name, other, side in [("Quellgrund", "Quellwald", "left"), ("Quellwald", "Quellgrund", "right")]:
-        require(dict(direction=side, offset=0, map=maps[other]["id"]) in maps[name]["connections"], name)
-    require(position(maps["Quellgrund_Home"]["warp_events"][2]) == (8, 2), "Stairs up")
-    require(position(maps["Quellgrund_Home_2F"]["warp_events"][0]) == (7, 1), "Stairs down")
-    require("MAP_NUM(MAP_QUELLGRUND), WARP_ID_NONE, 32, 33" in read("src/new_game.c"), "Spawn")
-    startup = read("src/overworld.c").split("void CB2_NewGame(void)\n{")[1].split("\n}")[0]
-    require("MAP_NUM(MAP_INSIDE_OF_TRUCK)" in startup and
-            "MAP_GROUP(MAP_INSIDE_OF_TRUCK)" in startup and
-            "else\n        gFieldCallback = FieldCB_WarpExitFadeFromBlack;" in startup, "Truck")
-    labels = re.findall(r"^(\w+)::?", scripts, re.M)
-    require(len(labels) == len(set(labels)), "Duplicate label")
-    require(set(re.findall(r"msgbox (\w+)", scripts)) <= set(labels), "Missing message")
-    check_survey(scripts)
+            require(e["script"] == "EventScript_PC" or e["script"] + "::" in script, e["script"])
+    check_world(maps, layouts)
+    check_story(scripts)
     counts = [sum(len(m[k]) for m in maps.values()) for k in ("object_events", "warp_events")]
-    print(f"OK: {len(maps)} maps, {counts[0]} NPCs, {counts[1]} warps, 20 survey transitions")
+    print(f"OK: {len(maps)} maps, {counts[0]} objects, {counts[1]} warps, 9 partners and first badge")
 
 
 if __name__ == "__main__":

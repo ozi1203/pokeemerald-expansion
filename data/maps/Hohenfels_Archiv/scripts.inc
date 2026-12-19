@@ -30,6 +30,6 @@ Hohenfels_Archiv_Text_Spur:
 	.string "Sie führt über die Grenze.$"
 
 Hohenfels_Archiv_Text_Ordner:
-	.string "Ein Ordner mit 34.725\n"
-	.string "Einträgen. Auf dem Rücken\p"
-	.string "steht: Kleiner Testimport.$"
+	.string "Ein Ordner mit 999 Seiten.\n"
+	.string "Auf dem Rücken steht:\p"
+	.string "Kurze Zusammenfassung.$"

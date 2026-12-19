@@ -1,0 +1,118 @@
+// Run a new game with mGBA. Only simulated controller input changes the game.
+// Position reads use SaveBlock1.pos and .location from include/global.h.
+#include <mgba/core/core.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "../../include/constants/map_groups.h"
+
+enum { CONFIRM = 1, START_KEY = 8, EAST = 16, WEST = 32, NORTH = 64, SOUTH = 128 };
+static struct mCore *gba;
+static unsigned savePtr, parties, mainState, frame;
+static int x, y, mapId;
+
+static void tick(unsigned buttons)
+{
+    gba->setKeys(gba, buttons);
+    gba->runFrame(gba);
+    ++frame;
+    unsigned base = gba->busRead32(gba, savePtr);
+    if (base < 0x02000000 || base >= 0x02040000) {
+        mapId = -1;
+        return;
+    }
+    x = (int16_t)gba->busRead16(gba, base);
+    y = (int16_t)gba->busRead16(gba, base + 2);
+    mapId = (gba->busRead8(gba, base + 4) << 8) | gba->busRead8(gba, base + 5);
+}
+
+static void status(const char *event)
+{
+    printf("%s at frame %u, map %d, position (%d, %d), callback %08x, party %d\n",
+           event, frame, mapId, x, y, gba->busRead32(gba, mainState + 4),
+           gba->busRead8(gba, parties));
+    fflush(stdout);
+}
+
+static void advance(int count, int naming)
+{
+    for (int i = 0; i < count; ++i)
+        tick(naming && i % 36 == 18 ? START_KEY : (i % 12 < 5 ? CONFIRM : 0));
+}
+
+static void walk(int direction, int dest, int tx, int ty)
+{
+    for (int i = 0; i < 1000; ++i) {
+        if (mapId == dest && x == tx && y == ty) {
+            for (int j = 0; j < 32; ++j) tick(0);
+            status("Reached");
+            return;
+        }
+        tick(direction);
+    }
+    status("Stopped");
+    fprintf(stderr, "Expected map %d at (%d, %d)\n", dest, tx, ty);
+    exit(1);
+}
+
+static void visitForest(void)
+{
+    walk(WEST, MAP_QUELLWALD, 19, 17);
+    walk(NORTH, MAP_QUELLWALD, 19, 14);
+    walk(WEST, MAP_QUELLWALD, 13, 14);
+    for (int i = 0; i < 15; ++i) tick(NORTH);
+}
+
+static void bridge(void)
+{
+    walk(EAST, MAP_QUELLWALD, 19, 14);
+    walk(SOUTH, MAP_QUELLWALD, 19, 17);
+    walk(EAST, MAP_QUELLGRUND, 18, 17);
+}
+
+int main(int argc, char **argv)
+{
+    if (argc != 5) return 2;
+    savePtr = strtoul(argv[2], NULL, 16);
+    parties = strtoul(argv[3], NULL, 16);
+    mainState = strtoul(argv[4], NULL, 16);
+    if (!savePtr || !parties || !mainState) return 2;
+    gba = mCoreFind(argv[1]);
+    if (!gba || !gba->init(gba)) return 2;
+    mCoreInitConfig(gba, NULL);
+    void *pixels = calloc(240 * 160, 4);
+    gba->setVideoBuffer(gba, pixels, 240);
+    if (!mCoreLoadFile(gba, argv[1])) return 2;
+    gba->reset(gba);
+    for (int i = 0; i < 300 && mapId != MAP_QUELLGRUND_HOME_2F; ++i)
+        advance(36, 1);
+    status("New game");
+    if (mapId != MAP_QUELLGRUND_HOME_2F) return 1;
+    advance(560, 0);
+    walk(EAST, MAP_QUELLGRUND_HOME_2F, 9, 5);
+    walk(NORTH, MAP_QUELLGRUND_HOME, 9, 2);
+    walk(SOUTH, MAP_QUELLGRUND_HOME, 9, 7);
+    walk(WEST, MAP_QUELLGRUND_HOME, 5, 7);
+    walk(SOUTH, MAP_QUELLGRUND, 21, 25);
+    walk(EAST, MAP_QUELLGRUND, 25, 25);
+    walk(NORTH, MAP_QUELLGRUND, 25, 17);
+    visitForest();
+    advance(800, 0);
+    bridge();
+    for (int i = 0; i < 15; ++i) tick(NORTH);
+    advance(600, 0);
+    visitForest();
+    for (int i = 0; i < 3000 && !gba->busRead8(gba, parties); ++i)
+        tick(i % 12 < 5 ? CONFIRM : 0);
+    status("Partner");
+    if (gba->busRead8(gba, parties) != 1) return 1;
+    // Decline nickname, then advance the closing text.
+    for (int i = 0; i < 850; ++i) tick(i % 12 < 5 ? 2 : 0);
+    advance(240, 0);
+    bridge();
+    walk(EAST, MAP_QUELLGRUND, 25, 17);
+    walk(NORTH, MAP_QUELLPFAD, 25, 51);
+    status("Reached first route with partner");
+    gba->deinit(gba);
+    free(pixels);
+    return 0;
+}

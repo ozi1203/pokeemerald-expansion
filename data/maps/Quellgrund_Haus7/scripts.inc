@@ -33,9 +33,7 @@ Quellgrund_Haus7_Zeit::
 
 Quellgrund_Haus7_Text_Zeit:
 	.string "Die Uhr geht tatsächlich\n"
-	.string "sieben Minuten vor. Auf\p"
-	.string "dem Zifferblatt steht\n"
-	.string "07:30.\p"
-	.string "Daneben ein Zettel: Drei\n"
-	.string "Wagen gleichzeitig? Wer\p"
-	.string "plant denn so was?$"
+	.string "sieben Minuten vor.\p"
+	.string "Daneben steht: Die Uhr\n"
+	.string "geht richtig. Die Sonne\p"
+	.string "geht nach.$"
