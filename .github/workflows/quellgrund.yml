@@ -1,0 +1,21 @@
+name: Quellgrund
+on:
+  push:
+    branches: ['quellgrund/v0.3']
+permissions:
+  contents: read
+jobs:
+  emerald:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/quellgrund/check.py
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev
+      - name: Build Emerald
+        run: make -j2 -O all && test -s pokeemerald.gba
