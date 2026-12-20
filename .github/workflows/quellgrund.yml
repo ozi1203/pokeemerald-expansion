@@ -49,6 +49,7 @@ jobs:
           set -o pipefail
           result=0
           timeout 420 /tmp/walk pokeemerald.gba "$(symbol gSaveBlock1Ptr)" "$(symbol gPartiesCount)" "$(symbol gMain)" "$(symbol gBattleMons)" /tmp/layout 2>&1 | grep -v '^GBA ' > /tmp/trip || result=$?
+          grep -E '^Trial |^Badge |^Both |^OK ' /tmp/trip || true
           tail -16 /tmp/trip
           echo "result=$(tail -2 /tmp/trip | tr '\n' ' ' | cut -c1-180)" >> "$GITHUB_OUTPUT"
           exit "$result"

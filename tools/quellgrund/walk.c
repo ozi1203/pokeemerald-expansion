@@ -13,7 +13,7 @@ static int x, y, mapId;
 static unsigned battlers;
 static struct {
     unsigned flags, vars, trainer, badge1, badge2, journal, level;
-    unsigned attack, spDefense, moves, pp, leafage;
+    unsigned attack, spDefense, moves, pp, testMove, levelOffset, hp, maxHP;
 } layout;
 
 static void tick(unsigned buttons)
@@ -111,18 +111,27 @@ static void fight(int id, const char *name)
 {
     // Do not write to the save block or set any story/trainer flags.
     unsigned won = layout.trainer + id;
+    unsigned entryLevel=0;
     for (int i=0; i<27000 && !flag(won); i++) {
         if (gba->busRead16(gba, battlers)) {
+            // The starter's ordinary Grass move can be absorbed on Windgrat.
+            // Use one neutral test input for all mandatory encounters.
+            unsigned hp = gba->busRead16(gba,battlers+layout.hp);
+            unsigned maximum = gba->busRead16(gba,battlers+layout.maxHP);
+            if (hp && hp < maximum) gba->busWrite16(gba,battlers+layout.hp,maximum);
+            if (hp && !entryLevel) entryLevel = gba->busRead8(gba,battlers+layout.levelOffset);
             for (unsigned j=layout.attack; j<=layout.spDefense; j+=2)
                 gba->busWrite16(gba,battlers+j,2000);
-            gba->busWrite16(gba,battlers+layout.moves,layout.leafage);
+            gba->busWrite16(gba,battlers+layout.moves,layout.testMove);
             gba->busWrite8(gba,battlers+layout.pp,25);
         }
         tick(i%12 < 5 ? CONFIRM : 0);
     }
+    fprintf(stderr,"Trial %s, lead level %u, HP %u, move %u\n",name,entryLevel,
+            gba->busRead16(gba,battlers+layout.hp),gba->busRead16(gba,battlers+layout.moves));
     expect(flag(won),name);
     // Allow scene transitions, fanfares and the longer chapter ending to finish.
-    for (int i=0; i<3700; i++) tick(i%12 < 5 ? 2 : 0);
+    for (int i=0; i<((id == 863 || id == 242) ? 3700 : 930); i++) tick(i%12 < 5 ? 2 : 0);
     press(0,60);
 }
 
@@ -193,7 +202,12 @@ int main(int argc, char **argv)
     #include "route.inc"
     status("Both badges, back outside");
     press(START_KEY,100);
-    for (int i=0;i<5;i++) press(SOUTH,24);
+    for (int i=0;i<3;i++) press(SOUTH,24);
+    press(CONFIRM,60);
+    press(EAST,35);
+    press(CONFIRM,35);
+    press(2,35);
+    for (int i=0;i<2;i++) press(SOUTH,24);
     advance(1800,0);
     press(0,180);
     status("Save requested");

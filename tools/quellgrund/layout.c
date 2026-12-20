@@ -8,5 +8,6 @@ const unsigned layout[] __attribute__((section(".probe"))) = {
     TRAINER_FLAGS_START, FLAG_BADGE01_GET, FLAG_BADGE02_GET,
     VAR_TAL_JOURNAL - 0x4000, VAR_TAL_PEGEL - 0x4000,
     FIELD(BattlePokemon, attack), FIELD(BattlePokemon, spDefense),
-    FIELD(BattlePokemon, moves), FIELD(BattlePokemon, pp), MOVE_LEAFAGE,
+    FIELD(BattlePokemon, moves), FIELD(BattlePokemon, pp), MOVE_AERIAL_ACE,
+    FIELD(BattlePokemon, level), FIELD(BattlePokemon, hp), FIELD(BattlePokemon, maxHP),
 };
