@@ -85,10 +85,10 @@ static const u8 sText_PlayerBattledToDrawVsTwo[] = _("You battled to a draw agai
 static const u8 sText_WildFled[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} fled!"); //not in gen 5+, replaced with match was forfeited text
 static const u8 sText_TwoWildFled[] = _("{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME} fled!"); //not in gen 5+, replaced with match was forfeited text
 static const u8 sText_PlayerDefeatedLinkTrainerTrainer1[] = _("Du hast {B_TRAINER1_NAME_WITH_CLASS} besiegt!\p");
-static const u8 sText_OpponentMon1Appeared[] = _("{B_OPPONENT_MON1_NAME} appeared!\p");
+static const u8 sText_OpponentMon1Appeared[] = _("{B_OPPONENT_MON1_NAME} erscheint!\p");
 static const u8 sText_WildPkmnAppeared[] = _("Ein wildes {B_OPPONENT_MON1_NAME} erscheint!\p");
 static const u8 sText_LegendaryPkmnAppeared[] = _("Ein wildes {B_OPPONENT_MON1_NAME} erscheint!\p");
-static const u8 sText_WildPkmnAppearedPause[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!{PAUSE 127}");
+static const u8 sText_WildPkmnAppearedPause[] = _("Ein wildes {B_OPPONENT_MON1_NAME} erscheint!{PAUSE 127}");
 static const u8 sText_TwoWildPkmnAppeared[] = _("Oh! A wild {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared!\p");
 static const u8 sText_GhostAppearedCantId[] = _("The GHOST appeared!\pDarn!\nThe GHOST can't be ID'd!\p");
 static const u8 sText_TheGhostAppeared[] = _("The GHOST appeared!\p");
@@ -124,7 +124,7 @@ static const u8 sText_PkmnThatsEnough[] = _("Das reicht, {B_BUFF1}! Komm zurück
 static const u8 sText_PkmnComeBack[] = _("{B_BUFF1}, komm zurück!");
 static const u8 sText_PkmnOkComeBack[] = _("Gut, {B_BUFF1}! Komm zurück!");
 static const u8 sText_PkmnGoodComeBack[] = _("Gut gemacht, {B_BUFF1}! Zurück!");
-static const u8 sText_Trainer1WithdrewPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} withdrew {B_BUFF1}!");
+static const u8 sText_Trainer1WithdrewPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} ruft {B_BUFF1} zurück!");
 static const u8 sText_Trainer2WithdrewPkmn[] = _("{B_TRAINER2_NAME_WITH_CLASS} withdrew {B_BUFF1}!");
 static const u8 sText_LinkTrainer1WithdrewPkmn[] = _("{B_LINK_OPPONENT1_NAME} withdrew {B_BUFF1}!");
 static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_OPPONENT2_NAME} withdrew {B_BUFF1}!");
@@ -196,19 +196,19 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNLEARNEDMOVE]                      = COMPOUND_STRING("{B_BUFF1} lernt {B_BUFF2}!{WAIT_SE}\p"),
     [STRINGID_TRYTOLEARNMOVE1]                      = COMPOUND_STRING("{B_BUFF1} möchte {B_BUFF2} lernen.\p"),
     [STRINGID_TRYTOLEARNMOVE2]                      = COMPOUND_STRING("{B_BUFF1} kennt schon vier Attacken.\p"),
-    [STRINGID_TRYTOLEARNMOVE3]                      = COMPOUND_STRING("Should another move be forgotten and replaced with {B_BUFF2}?"),
+    [STRINGID_TRYTOLEARNMOVE3]                      = COMPOUND_STRING("Eine Attacke vergessen und dafür {B_BUFF2} lernen?"),
     [STRINGID_PKMNFORGOTMOVE]                       = COMPOUND_STRING("{B_BUFF1} hat {B_BUFF2} vergessen…\p"),
-    [STRINGID_STOPLEARNINGMOVE]                     = COMPOUND_STRING("{PAUSE 32}Do you want to give up on having {B_BUFF1} learn {B_BUFF2}?"),
+    [STRINGID_STOPLEARNINGMOVE]                     = COMPOUND_STRING("{PAUSE 32}Soll {B_BUFF1} auf {B_BUFF2} verzichten?"),
     [STRINGID_DIDNOTLEARNMOVE]                      = COMPOUND_STRING("{B_BUFF1} hat {B_BUFF2} nicht gelernt.\p"),
-    [STRINGID_PKMNLEARNEDMOVE2]                     = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} learned {B_BUFF1}!"),
-    [STRINGID_PKMNPROTECTEDITSELF]                  = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} protected itself!"),
+    [STRINGID_PKMNLEARNEDMOVE2]                     = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lernt {B_BUFF1}!"),
+    [STRINGID_PKMNPROTECTEDITSELF]                  = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} schützt sich!"),
     [STRINGID_ITDOESNTAFFECT]                       = COMPOUND_STRING("Das wirkt nicht auf {B_DEF_NAME_WITH_PREFIX2}…"),
-    [STRINGID_ITDOESNTAFFECTSCR]                    = COMPOUND_STRING("It doesn't affect {B_SCR_NAME_WITH_PREFIX2}…"),
-    [STRINGID_ITDOESNTAFFECTEFF]                    = COMPOUND_STRING("It doesn't affect {B_EFF_NAME_WITH_PREFIX2}…"),
+    [STRINGID_ITDOESNTAFFECTSCR]                    = COMPOUND_STRING("Keine Wirkung auf {B_SCR_NAME_WITH_PREFIX2}…"),
+    [STRINGID_ITDOESNTAFFECTEFF]                    = COMPOUND_STRING("Keine Wirkung auf {B_EFF_NAME_WITH_PREFIX2}…"),
     [STRINGID_BATTLERFAINTED]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} ist besiegt!\p"),
     [STRINGID_PLAYERGOTMONEY]                       = COMPOUND_STRING("Du gewinnst ¥{B_BUFF1}!\p"),
     [STRINGID_PLAYERWHITEOUT]                       = COMPOUND_STRING("Dein Team kann nicht mehr kämpfen!\p"),
-    [STRINGID_PLAYERWHITEOUT2_WILD]                 = COMPOUND_STRING("You panicked and dropped ¥{B_BUFF1}…"),
+    [STRINGID_PLAYERWHITEOUT2_WILD]                 = COMPOUND_STRING("Du verlierst in der Eile ¥{B_BUFF1}…"),
     [STRINGID_PLAYERWHITEOUT2_TRAINER]              = COMPOUND_STRING("Du gibst ¥{B_BUFF1} ab…"),
     [STRINGID_PLAYERWHITEOUT3]                      = COMPOUND_STRING("Dir wird schwarz vor Augen!"),
     [STRINGID_PREVENTSESCAPE]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} prevents escape with {B_SCR_ABILITY}!\p"),
@@ -388,7 +388,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_NOTVERYEFFECTIVE]                     = COMPOUND_STRING("Das ist nicht sehr effektiv…"),
     [STRINGID_SUPEREFFECTIVE]                       = COMPOUND_STRING("Das ist sehr effektiv!"),
     [STRINGID_GOTAWAYSAFELY]                        = sText_GotAwaySafely,
-    [STRINGID_WILDPKMNFLED]                         = COMPOUND_STRING("{PLAY_SE SE_FLEE}The wild {B_BUFF1} fled!"),
+    [STRINGID_WILDPKMNFLED]                         = COMPOUND_STRING("{PLAY_SE SE_FLEE}Das wilde {B_BUFF1} ist geflohen!"),
     [STRINGID_NORUNNINGFROMTRAINERS]                = COMPOUND_STRING("Aus einem Trainerkampf kannst du nicht fliehen!\p"),
     [STRINGID_CANTESCAPE]                           = COMPOUND_STRING("Du kannst nicht fliehen!\p"),
     [STRINGID_DONTLEAVEBIRCH]                       = COMPOUND_STRING("PROF. BIRCH: Don't leave me like this!\p"), //no decapitalize until it is everywhere
@@ -415,23 +415,23 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_SHAREDPAIN]                           = COMPOUND_STRING("The battlers shared their pain!"),
     [STRINGID_BELLCHIMED]                           = COMPOUND_STRING("A bell chimed!"),
     [STRINGID_FAINTINTHREE]                         = COMPOUND_STRING("All Pokémon that heard the song will faint in three turns!"),
-    [STRINGID_NOPPLEFT]                             = COMPOUND_STRING("There's no PP left for this move!\p"), //not in gen 5+
-    [STRINGID_BUTNOPPLEFT]                          = COMPOUND_STRING("But there was no PP left for the move!"),
-    [STRINGID_PLAYERUSEDITEM]                       = COMPOUND_STRING("You used {B_LAST_ITEM}!"),
-    [STRINGID_TRAINERBLOCKEDBALL]                   = COMPOUND_STRING("The Trainer blocked your Poké Ball!"),
-    [STRINGID_DONTBEATHIEF]                         = COMPOUND_STRING("Don't be a thief!"),
+    [STRINGID_NOPPLEFT]                             = COMPOUND_STRING("Keine AP mehr für diese Attacke!\p"), //not in gen 5+
+    [STRINGID_BUTNOPPLEFT]                          = COMPOUND_STRING("Die Attacke hat keine AP mehr!"),
+    [STRINGID_PLAYERUSEDITEM]                       = COMPOUND_STRING("Du setzt {B_LAST_ITEM} ein!"),
+    [STRINGID_TRAINERBLOCKEDBALL]                   = COMPOUND_STRING("Dein Gegenüber wehrt den Ball ab!"),
+    [STRINGID_DONTBEATHIEF]                         = COMPOUND_STRING("Das gehört dir nicht!"),
     [STRINGID_ITDODGEDBALL]                         = COMPOUND_STRING("It dodged your thrown Poké Ball! This Pokémon can't be caught!"),
-    [STRINGID_PKMNBROKEFREE]                        = COMPOUND_STRING("Oh no! The Pokémon broke free!"),
-    [STRINGID_ITAPPEAREDCAUGHT]                     = COMPOUND_STRING("Aww! It appeared to be caught!"),
-    [STRINGID_AARGHALMOSTHADIT]                     = COMPOUND_STRING("Aargh! Almost had it!"),
-    [STRINGID_SHOOTSOCLOSE]                         = COMPOUND_STRING("Gah! It was so close, too!"),
+    [STRINGID_PKMNBROKEFREE]                        = COMPOUND_STRING("Oh nein! Es hat sich befreit!"),
+    [STRINGID_ITAPPEAREDCAUGHT]                     = COMPOUND_STRING("Der Ball ist wieder aufgegangen!"),
+    [STRINGID_AARGHALMOSTHADIT]                     = COMPOUND_STRING("Fast hättest du es gehabt!"),
+    [STRINGID_SHOOTSOCLOSE]                         = COMPOUND_STRING("So knapp!"),
     [STRINGID_GOTCHAPKMNCAUGHTPLAYER]               = COMPOUND_STRING("Geschafft! {B_DEF_NAME} wurde gefangen!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\p"),
     [STRINGID_GOTCHAPKMNCAUGHTWALLY]                = COMPOUND_STRING("Gotcha! {B_DEF_NAME} was caught!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}"),
-    [STRINGID_GIVENICKNAMECAPTURED]                 = COMPOUND_STRING("Would you like to give {B_DEF_NAME} a nickname?"),
-    [STRINGID_PKMNDATAADDEDTODEX]                   = COMPOUND_STRING("{B_DEF_NAME}'s data has been added to the Pokédex!\p"),
-    [STRINGID_ITISRAINING]                          = COMPOUND_STRING("It's raining!"),
-    [STRINGID_SANDSTORMISRAGING]                    = COMPOUND_STRING("The sandstorm is raging!"),
-    [STRINGID_CANTESCAPE2]                          = COMPOUND_STRING("You couldn't get away!\p"),
+    [STRINGID_GIVENICKNAMECAPTURED]                 = COMPOUND_STRING("Möchtest du {B_DEF_NAME} einen Spitznamen geben?"),
+    [STRINGID_PKMNDATAADDEDTODEX]                   = COMPOUND_STRING("{B_DEF_NAME} steht jetzt im Pokédex!\p"),
+    [STRINGID_ITISRAINING]                          = COMPOUND_STRING("Es regnet!"),
+    [STRINGID_SANDSTORMISRAGING]                    = COMPOUND_STRING("Der Sandsturm wütet!"),
+    [STRINGID_CANTESCAPE2]                          = COMPOUND_STRING("Du kommst nicht weg!\p"),
     [STRINGID_PKMNIGNORESASLEEP]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} ignored orders and kept sleeping!"),
     [STRINGID_PKMNIGNOREDORDERS]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} ignored orders!"),
     [STRINGID_PKMNBEGANTONAP]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} began to nap!"),
@@ -531,7 +531,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_POWERHERB]                            = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} became fully charged due to its {B_LAST_ITEM}!"),
     [STRINGID_HURTBYITEM]                           = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} was hurt by the {B_LAST_ITEM}!"),
     [STRINGID_GRAVITYINTENSIFIED]                   = COMPOUND_STRING("Gravity intensified!"),
-    [STRINGID_BATTLERWOKEUP]                        = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} woke up!"),
+    [STRINGID_BATTLERWOKEUP]                        = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} wacht auf!"),
     [STRINGID_TAILWINDBLEW]                         = COMPOUND_STRING("A tailwind started blowing on {B_ATK_TEAM2} side!"),
     [STRINGID_PKMNWENTBACK]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} went back to {B_ATK_TRAINER_NAME}!"),
     [STRINGID_PKMNCANTUSEITEMSANYMORE]              = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} can't use items anymore!"),
@@ -1478,11 +1478,11 @@ const u8 gText_LinkStandby[] = _("{PAUSE 16}Link standby…");
 const u8 gText_BattleMenu[] = _("Kampf{CLEAR_TO 56}Beutel\nPokémon{CLEAR_TO 56}Flucht");
 const u8 gText_SafariZoneMenu[] = _("Ball{CLEAR_TO 56}{POKEBLOCK}\nGo Near{CLEAR_TO 56}Run");
 const u8 gText_SafariZoneMenuFrlg[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW 13 14 15}BALL{CLEAR_TO 56}BAIT\nROCK{CLEAR_TO 56}RUN");
-const u8 gText_MoveInterfacePP[] = _("PP ");
-const u8 gText_MoveInterfaceType[] = _("TYPE/");
-const u8 gText_MoveInterfacePPType[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}PP\nTYPE/");
+const u8 gText_MoveInterfacePP[] = _("AP ");
+const u8 gText_MoveInterfaceType[] = _("TYP/");
+const u8 gText_MoveInterfacePPType[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}AP\nTYP/");
 const u8 gText_MoveInterfaceDynamicColors[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}");
-const u8 gText_WhichMoveToForget4[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Which move should\nbe forgotten?");
+const u8 gText_WhichMoveToForget4[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Welche Attacke\nvergessen?");
 const u8 gText_BattleCatchOrNot[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Catch\nDon't catch");
 const u8 gText_BattleYesNoChoice[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Yes\nNo");
 const u8 gText_BattleSwitchWhich[] = _("{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Switch\nwhich?");
@@ -1574,9 +1574,9 @@ const u8 gText_BattleRecordedOnPass[] = _("{B_PLAYER_NAME}'s battle result was r
 static const u8 sText_LinkTrainerWantsToBattlePause[] = _("You are challenged by {B_LINK_OPPONENT1_NAME}!\p");
 static const u8 sText_TwoLinkTrainersWantToBattlePause[] = _("You are challenged by {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!\p");
 static const u8 sText_Your1[] = _("Your");
-static const u8 sText_Opposing1[] = _("The opposing");
+static const u8 sText_Opposing1[] = _("Gegnerisches");
 static const u8 sText_Your2[] = _("your");
-static const u8 sText_Opposing2[] = _("the opposing");
+static const u8 sText_Opposing2[] = _("gegnerisches");
 static const u8 sText_EmptyStatus[] = _("$$$$$$$");
 
 static const struct BattleWindowText sTextOnWindowsInfo_Normal[] =
@@ -3061,7 +3061,42 @@ static const u8 *BattleStringGetOpponentClassByTrainerId(u16 trainerId)
     else if (trainerId == TRAINER_LINK_OPPONENT)
         toCpy = gTrainerClasses[TRAINER_NONE].name;
     else
-        toCpy = gTrainerClasses[GetTrainerClassFromId(trainerId)].name;
+    {
+        switch (trainerId)
+        {
+        case TRAINER_TAL_JON:
+        case TRAINER_TAL_PIP:
+        case TRAINER_TAL_ILO:
+            return COMPOUND_STRING("Teenager");
+        case TRAINER_TAL_INA:
+        case TRAINER_TAL_NELL:
+        case TRAINER_TAL_KIM:
+        case TRAINER_TAL_ELLA:
+        case TRAINER_TAL_IDA:
+        case TRAINER_TAL_MALIN:
+        case TRAINER_TAL_INSA:
+        case TRAINER_TAL_ANNE:
+        case TRAINER_TAL_MAJA:
+        case TRAINER_TAL_FEE:
+            return COMPOUND_STRING("Trainerin");
+        case TRAINER_TAL_UDO:
+        case TRAINER_TAL_ARNE:
+        case TRAINER_TAL_VEIT:
+        case TRAINER_TAL_LIO:
+            return COMPOUND_STRING("Wanderer");
+        case TRAINER_TAL_MIRA:
+        case TRAINER_TAL_NELA:
+            return COMPOUND_STRING("Leiterin");
+        case TRAINER_TAL_NICO:
+        case TRAINER_TAL_KAI:
+            return COMPOUND_STRING("Matrose");
+        case TRAINER_TAL_TIM:
+            return COMPOUND_STRING("Angler");
+        default:
+            toCpy = gTrainerClasses[GetTrainerClassFromId(trainerId)].name;
+            break;
+        }
+    }
 
     return toCpy;
 }

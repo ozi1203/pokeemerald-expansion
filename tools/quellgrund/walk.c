@@ -127,7 +127,7 @@ static void fight(int id, const char *name)
         }
         tick(i%12 < 5 ? CONFIRM : 0);
     }
-    fprintf(stderr,"Trial %s, lead level %u, HP %u, move %u\n",name,entryLevel,
+    printf("Trial %s, lead level %u, HP %u, move %u\n",name,entryLevel,
             gba->busRead16(gba,battlers+layout.hp),gba->busRead16(gba,battlers+layout.moves));
     expect(flag(won),name);
     // Allow scene transitions, fanfares and the longer chapter ending to finish.
@@ -201,6 +201,7 @@ int main(int argc, char **argv)
     status("Reached the new route with partner");
     #include "route.inc"
     status("Both badges, back outside");
+    const unsigned overworld = gba->busRead32(gba,mainState+4);
     press(START_KEY,100);
     for (int i=0;i<3;i++) press(SOUTH,24);
     press(CONFIRM,60);
@@ -213,13 +214,30 @@ int main(int argc, char **argv)
     status("Save requested");
     gba->reset(gba);
     press(0,240);
-    for (int i=0; i<420 && mapId!=MAP_EICHFURT; i++)
-        advance(36,1);
+    // Loading the title screen already fills SaveBlock1. Require the actual
+    // overworld callback before accepting saved coordinates as a successful load.
+    for (int i=0; i<16000 && gba->busRead32(gba,mainState+4)!=overworld; ++i)
+        tick(i%12<5 ? CONFIRM : 0);
     press(0,240);
-    expect(mapId==MAP_EICHFURT && x==26 && y==12,"Continue");
+    expect(gba->busRead32(gba,mainState+4)==overworld &&
+           mapId==MAP_EICHFURT && x==26 && y==12,"Continue");
     checkpoint(4);
     walk(NORTH, MAP_EICHFURT, 26, 11);
-    status("OK assisted journey, both badges and reload");
+    walk(NORTH, MAP_EICHFURT_ARENA, 9, 20);
+    walk(NORTH, MAP_EICHFURT_ARENA, 9, 17);
+    walk(WEST, MAP_EICHFURT_ARENA, 5, 17);
+    walk(NORTH, MAP_EICHFURT_ARENA, 5, 12);
+    walk(EAST, MAP_EICHFURT_ARENA, 14, 12);
+    walk(NORTH, MAP_EICHFURT_ARENA, 14, 9);
+    walk(WEST, MAP_EICHFURT_ARENA, 13, 9);
+    walk(NORTH, MAP_EICHFURT_ARENA, 13, 7);
+    walk(WEST, MAP_EICHFURT_ARENA, 12, 7);
+    walk(NORTH, MAP_EICHFURT_ARENA, 12, 4);
+    walk(WEST, MAP_EICHFURT_ARENA, 9, 4);
+    face(NORTH);
+    talk();
+    checkpoint(4);
+    status("OK assisted run, 2 badges, reload, 3 bridges");
     gba->deinit(gba);
     free(pixels);
     return 0;

@@ -3177,6 +3177,20 @@ const u8 *GetSpeciesName(enum Species species)
 {
     switch (species)
     {
+    case SPECIES_BUNEARY: return COMPOUND_STRING("Haspiror");
+    case SPECIES_DRILBUR: return COMPOUND_STRING("Rotomurf");
+    case SPECIES_GLIGAR: return COMPOUND_STRING("Skorgla");
+    case SPECIES_MAREEP: return COMPOUND_STRING("Voltilamm");
+    case SPECIES_SHROOMISH: return COMPOUND_STRING("Knilz");
+    case SPECIES_CATERPIE: return COMPOUND_STRING("Raupy");
+    case SPECIES_SENTRET: return COMPOUND_STRING("Wiesor");
+    case SPECIES_SKITTY: return COMPOUND_STRING("Eneco");
+    case SPECIES_BUTTERFREE: return COMPOUND_STRING("Smettbo");
+    case SPECIES_METAPOD: return COMPOUND_STRING("Safcon");
+    case SPECIES_FURRET: return COMPOUND_STRING("Wiesenior");
+    case SPECIES_BIBAREL: return COMPOUND_STRING("Bidifas");
+    case SPECIES_FLETCHINDER: return COMPOUND_STRING("Dartignis");
+    case SPECIES_NUZLEAF: return COMPOUND_STRING("Blanas");
     case SPECIES_TURTWIG: return COMPOUND_STRING("Chelast");
     case SPECIES_GROTLE: return COMPOUND_STRING("Chelcarain");
     case SPECIES_FENNEKIN: return COMPOUND_STRING("Fynx");
