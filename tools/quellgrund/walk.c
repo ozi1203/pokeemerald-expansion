@@ -128,16 +128,16 @@ static void fight(int id, const char *name)
 
 static void visitForest(void)
 {
-    walk(WEST, MAP_QUELLWALD, 19, 17);
-    walk(NORTH, MAP_QUELLWALD, 19, 14);
-    walk(WEST, MAP_QUELLWALD, 13, 14);
+    walk(WEST, MAP_QUELLWALD, 20, 17);
+    walk(NORTH, MAP_QUELLWALD, 20, 14);
+    walk(WEST, MAP_QUELLWALD, 11, 14);
     for (int i = 0; i < 15; ++i) tick(NORTH);
 }
 
 static void bridge(void)
 {
-    walk(EAST, MAP_QUELLWALD, 19, 14);
-    walk(SOUTH, MAP_QUELLWALD, 19, 17);
+    walk(EAST, MAP_QUELLWALD, 20, 14);
+    walk(SOUTH, MAP_QUELLWALD, 20, 17);
     walk(EAST, MAP_QUELLGRUND, 18, 17);
 }
 
@@ -188,66 +188,8 @@ int main(int argc, char **argv)
     for (int i = 0; i < 120; ++i) tick(0);
     bridge();
     walk(EAST, MAP_QUELLGRUND, 25, 17);
-    walk(NORTH, MAP_QUELLPFAD, 25, 51);
-    status("Reached first route with partner");
-    // Take a walkable path outside tall grass and trainer sight lines.
-    walk(NORTH, MAP_QUELLPFAD, 25, 47);
-    walk(WEST, MAP_QUELLPFAD, 23, 47);
-    walk(NORTH, MAP_QUELLPFAD, 23, 43);
-    walk(WEST, MAP_QUELLPFAD, 12, 43);
-    walk(NORTH, MAP_QUELLPFAD, 12, 39);
-    walk(EAST, MAP_QUELLPFAD, 13, 39);
-    walk(NORTH, MAP_QUELLPFAD, 13, 36);
-    walk(EAST, MAP_QUELLPFAD, 15, 36);
-    walk(NORTH, MAP_QUELLPFAD, 15, 29);
-    walk(EAST, MAP_QUELLPFAD, 20, 29);
-    walk(NORTH, MAP_QUELLPFAD, 20, 26);
-    walk(EAST, MAP_QUELLPFAD, 22, 26);
-    walk(NORTH, MAP_QUELLPFAD, 22, 21);
-    walk(EAST, MAP_QUELLPFAD, 23, 21);
-    walk(NORTH, MAP_QUELLPFAD, 23, 14);
-    walk(EAST, MAP_QUELLPFAD, 26, 14);
-    walk(NORTH, MAP_QUELLPFAD, 26, 10);
-    walk(WEST, MAP_QUELLPFAD, 22, 10);
-    walk(NORTH, MAP_QUELLPFAD, 22, 4);
-    walk(EAST, MAP_QUELLPFAD, 25, 4);
-    walk(NORTH, MAP_QUELLPFAD, 25, 0);
-    walk(NORTH, MAP_MUEHLSTEG, 25, 15);
-    walk(EAST, MAP_MUEHLSTEG, 32, 15);
-    walk(NORTH, MAP_MUEHLSTEG_HAUS, 5, 7);
-    walk(EAST, MAP_MUEHLSTEG_HAUS, 6, 7);
-    walk(NORTH, MAP_MUEHLSTEG_HAUS, 6, 5);
-    talk();
-    walk(SOUTH, MAP_MUEHLSTEG, 32, 11);
-    walk(SOUTH, MAP_MUEHLSTEG, 32, 15);
-    walk(WEST, MAP_MUEHLSTEG, 27, 15);
-    walk(SOUTH, MAP_MUEHLSTEG, 27, 22);
-    walk(EAST, MAP_MUEHLSTEG, 32, 22);
-    walk(NORTH, MAP_MUEHLSTEG_LADEN, 5, 7);
-    walk(EAST, MAP_MUEHLSTEG_LADEN, 6, 7);
-    walk(NORTH, MAP_MUEHLSTEG_LADEN, 6, 5);
-    walk(SOUTH, MAP_MUEHLSTEG, 32, 22);
-    walk(WEST, MAP_MUEHLSTEG, 25, 22);
-    walk(NORTH, MAP_MUEHLSTEG, 25, 0);
-    walk(NORTH, MAP_WINDGRAT, 25, 41);
-    walk(WEST, MAP_WINDGRAT, 17, 41);
-    walk(NORTH, MAP_WINDGRAT, 17, 16);
-    walk(WEST, MAP_WINDGRAT, 14, 16);
-    walk(NORTH, MAP_WINDGRAT, 14, 12);
-    walk(EAST, MAP_WINDGRAT, 15, 12);
-    walk(NORTH, MAP_WINDGRAT, 15, 4);
-    walk(EAST, MAP_WINDGRAT, 25, 4);
-    walk(NORTH, MAP_WINDGRAT, 25, 0);
-    walk(NORTH, MAP_HOHENFELS, 25, 26);
-    walk(WEST, MAP_HOHENFELS, 24, 26);
-    walk(NORTH, MAP_HOHENFELS, 24, 14);
-    walk(WEST, MAP_HOHENFELS, 23, 14);
-    walk(NORTH, MAP_HOHENFELS, 23, 12);
-    walk(WEST, MAP_HOHENFELS, 21, 12);
-    walk(NORTH, MAP_HOHENFELS, 21, 11);
-    walk(WEST, MAP_HOHENFELS, 19, 11);
-    walk(NORTH, MAP_HOHENFELS_ARENA, 9, 15);
-    status("Reached the arena");
+    walk(NORTH, MAP_QUELLPFAD, 25, 37);
+    status("Reached the new route with partner");
     #include "route.inc"
     status("Both badges, back outside");
     press(START_KEY,100);

@@ -32,9 +32,13 @@ Quellgrund_Home_Text_Frueh:
 	.string "eine Klingel haben.$"
 
 Quellgrund_Home_Text_Bank:
-	.string "Setz dich kurz. Ich\n"
-	.string "kümmere mich um dein Team.$"
+	.string "Den Beutel kannst du hier\n"
+	.string "lassen. Ich schau mal nach\p"
+	.string "deinem Team.\p"
+	.string "Und du setzt dich jetzt\n"
+	.string "erst mal hin.$"
 
 Quellgrund_Home_Text_Los:
-	.string "Alle wieder fit. Gute\n"
-	.string "Reise!$"
+	.string "Die sind schon wieder an\n"
+	.string "der Tür. Nimm dir noch ein\p"
+	.string "Brot mit!$"

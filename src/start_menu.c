@@ -210,7 +210,7 @@ static const u8 *const sTalNames[] = {
     COMPOUND_STRING("Erlenau"), COMPOUND_STRING("Eichfurt"),
 };
 static const u8 *const sTalGuide[] = {
-    COMPOUND_STRING("Zum Steg im Dorf"),
+    COMPOUND_STRING("Freund vorm Haus"),
     COMPOUND_STRING("Schild am Ostufer"),
     COMPOUND_STRING("Wacholder im Wald"),
     COMPOUND_STRING("Bäcker in der Mühle"),

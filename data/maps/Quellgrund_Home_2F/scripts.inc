@@ -24,9 +24,13 @@ Quellgrund_Home_2F_Morgen::
 Quellgrund_Home_2F_Text_Plan:
 	.string "An der Karte hängt eine\n"
 	.string "Fahrkarte nach Hohenfels.\p"
-	.string "Auf der Rückseite steht:\p"
-	.string "Eines Tages gehe ich zu\n"
-	.string "Fuß.$"
+	.string "Auf der Rückseite die\n"
+	.string "Handschrift zweier Kinder.\p"
+	.string "Du wirst Champion. Ich\n"
+	.string "werde Professor.\p"
+	.string "Wer zuerst aufgibt, muss\n"
+	.string "dem anderen ein Haus am\p"
+	.string "See kaufen.$"
 
 Quellgrund_Home_2F_Text_Morgen:
 	.string "Zwei kleine Steine treffen\n"

@@ -75,7 +75,11 @@ Hohenfels_Arena_Mira::
 Hohenfels_Arena_Leise:
 	msgbox Hohenfels_Arena_Text_Leise, MSGBOX_NPC
 	end
+Hohenfels_Arena_Essen:
+	msgbox Hohenfels_Arena_Text_Besuch, MSGBOX_NPC
+	end
 Hohenfels_Arena_Nachher:
+	goto_if_set FLAG_BADGE02_GET, Hohenfels_Arena_Essen
 	msgbox Hohenfels_Arena_Text_Nachher, MSGBOX_NPC
 	end
 
@@ -223,3 +227,13 @@ Hohenfels_Arena_Text_Ende:
 	.string "mit dem grünen Dach, links\n"
 	.string "am Brunnen.$"
 
+
+Hohenfels_Arena_Text_Besuch:
+	.string "Ich hab sie ja wirklich\n"
+	.string "lange warten lassen.\p"
+	.string "Aber weißt du, was heute\n"
+	.string "auf meinem Tisch lag? Ein\p"
+	.string "einzelnes Paddel.\p"
+	.string "Nela meint, jetzt schaff\n"
+	.string "ich es sogar gegen die\p"
+	.string "Strömung zu ihr.$"

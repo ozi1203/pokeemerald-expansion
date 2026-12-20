@@ -186,9 +186,11 @@ Quellgrund_Text_Pass:
 	.string "sehen uns oben!$"
 
 Quellgrund_Text_Abend:
-	.string "Darf ich ihn kurz halten?\n"
-	.string "Nur bis zur Brücke. Danach\p"
-	.string "gehört er wieder dir.$"
+	.string "Wie schwer ist so ein\n"
+	.string "Orden eigentlich? Darf ich\p"
+	.string "ihn kurz halten?\p"
+	.string "Nur bis zur Brücke. Dann\n"
+	.string "kriegst du ihn wieder.$"
 
 Quellgrund_Text_Fuss:
 	.string "Zwei kleine Abdrücke vor\n"

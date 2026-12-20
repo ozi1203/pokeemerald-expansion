@@ -27,9 +27,11 @@ Eichfurt_Arena_Stege::
 	goto_if_lt VAR_TAL_PEGEL, 2, Eichfurt_Arena_Fertig
 	setmetatileinrange 8, 12, 11, 13, 44, FALSE, 3
 	setmetatile 6, 11, 43, TRUE
+	setmetatile 3, 11, 43, TRUE
 	goto_if_lt VAR_TAL_PEGEL, 3, Eichfurt_Arena_Fertig
 	setmetatileinrange 12, 7, 13, 8, 44, FALSE, 3
 	setmetatile 13, 10, 43, TRUE
+	setmetatile 16, 10, 43, TRUE
 Eichfurt_Arena_Fertig:
 	return
 
@@ -142,49 +144,57 @@ Eichfurt_Arena_Schon:
 	end
 
 Eichfurt_Arena_Text_Lehre:
-	.string "Drei rote Räder. Am\n"
-	.string "Einlass fängst du an.\p"
-	.string "Danach über die Stege.\p"
-	.string "Dreh erst, wenn dir die\n"
-	.string "Wache auf der Insel das\p"
-	.string "Zeichen gibt. Die Stege\n"
-	.string "bleiben unten.$"
+	.string "Früher hab ich Nela hier\n"
+	.string "unterrichtet. Ihre erste\p"
+	.string "Prüfung? Ich sag nur, das\n"
+	.string "Sofa war hin.\p"
+	.string "Probier das Rad am\n"
+	.string "Eingang. Rot gibt Wasser\p"
+	.string "dazu, Blau lässt es ab.\p"
+	.string "Auf den Inseln steht der\n"
+	.string "Zulauf immer links. Deine\p"
+	.string "Gegner lesen den Pegel ab.$"
 
 Eichfurt_Arena_Text_KAIHallo:
-	.string "Weißt du, wie tief es hier\n"
-	.string "ist? Ich auch nicht mehr.$"
+	.string "Das Brett hier war vorhin\n"
+	.string "noch trocken. Da, wo du\p"
+	.string "jetzt stehst.$"
 
 Eichfurt_Arena_Text_KAISieg:
-	.string "Freigabe für den\n"
-	.string "Querkanal!$"
+	.string "Pegel zu hoch! Schon\n"
+	.string "wieder nasse Füße.$"
 
 Eichfurt_Arena_Text_KAITipp:
-	.string "Das rote Rad rechts von\n"
-	.string "mir legt den Querkanal\p"
-	.string "frei.$"
+	.string "Guck mal, mein Schuh\n"
+	.string "schwimmt. Lass ein wenig\p"
+	.string "Wasser ab.\p"
+	.string "Der Abfluss ist rechts.$"
 
 Eichfurt_Arena_Text_FEEHallo:
-	.string "Wenn du hier verlierst,\n"
-	.string "kommst du trockenen Fußes\p"
-	.string "wieder her.$"
+	.string "Die Schicht hat gerade\n"
+	.string "erst angefangen und ich\p"
+	.string "hab schon drei Paar Socken\n"
+	.string "durch.$"
 
 Eichfurt_Arena_Text_FEESieg:
-	.string "Mach den Oberlauf auf!$"
+	.string "Der Schwimmer hängt unten\n"
+	.string "fest. Uns fehlt Wasser!$"
 
 Eichfurt_Arena_Text_FEETipp:
-	.string "Dreh am Rad oben links.\n"
-	.string "Nela steht auf der letzten\p"
-	.string "Insel.$"
+	.string "Der Steg da oben liegt auf\n"
+	.string "dem Grund. Den kriegen wir\p"
+	.string "nur mit mehr Wasser hoch.\p"
+	.string "Der Zulauf ist links.$"
 
 Eichfurt_Arena_Text_Einlass:
-	.string "Der Einlass schließt.\n"
-	.string "Links taucht eine Treppe\p"
-	.string "aus dem Wasser.$"
+	.string "Der Schwimmer steigt.\n"
+	.string "Links von dir hebt sich\p"
+	.string "ein Steg aus dem Wasser.$"
 
 Eichfurt_Arena_Text_Quer:
-	.string "Das Wasser schießt unter\n"
-	.string "den Bohlen hindurch. Der\p"
-	.string "Querkanal ist frei.$"
+	.string "Der Pegel sinkt bis zur\n"
+	.string "Kerbe. Die Bohlen im\p"
+	.string "Querkanal liegen frei.$"
 
 Eichfurt_Arena_Text_Ober:
 	.string "Die Pegel stehen gleich.\n"
@@ -197,21 +207,22 @@ Eichfurt_Arena_Text_Warte:
 	.string "geben. Sprich sie an.$"
 
 Eichfurt_Arena_Text_Ruhe:
-	.string "Das Rad ist verriegelt.\n"
-	.string "Die Lampe daneben brennt.$"
+	.string "Die Räder sind verriegelt.\n"
+	.string "Das Licht brennt.$"
 
 Eichfurt_Arena_Text_Start:
-	.string "Mit sechzehn hab ich das\n"
-	.string "erste Mal die Schleusen\p"
-	.string "bedient. Ich dachte, wenn\n"
-	.string "hier Wasser fehlt, lass\p"
-	.string "ich einfach mehr rein.\p"
-	.string "Zwei Straßen weiter\n"
-	.string "standen sie dann auf den\p"
-	.string "Tischen.\p"
-	.string "Also. Zeig mir, was du\n"
-	.string "machst, wenn es plötzlich\p"
-	.string "eng wird.$"
+	.string "Hat dir meine Lehrerin die\n"
+	.string "Geschichte mit dem Sofa\p"
+	.string "erzählt?\p"
+	.string "Ich war sechzehn. Hier\n"
+	.string "fehlte Wasser, also hab\p"
+	.string "ich den Zulauf geöffnet.\p"
+	.string "Zwei Straßen weiter saß\n"
+	.string "mein Bruder plötzlich auf\p"
+	.string "dem Schrank.\p"
+	.string "Seitdem seh ich erst nach,\n"
+	.string "wer am anderen Ende sitzt.\p"
+	.string "Und du?$"
 
 Eichfurt_Arena_Text_End:
 	.string "Du hast den richtigen\n"
@@ -236,31 +247,32 @@ Eichfurt_Arena_Text_Orden:
 	.string "Schilforden von Eichfurt!$"
 
 Eichfurt_Arena_Text_Nela:
-	.string "Hörst du das Rohr? Genau\n"
-	.string "dieses Geräusch hat Mira\p"
-	.string "immer der Glocke\n"
-	.string "zugeschrieben. Und ich hab\p"
-	.string "ihr die Schuld gegeben.\p"
+	.string "Das Pfeifen im Rohr. Mira\n"
+	.string "dachte, es wäre ihre\p"
+	.string "Glocke. Ich auch.\p"
 	.string "Seit dem Tunnelbau zieht\n"
 	.string "der alte Kanal Luft. Wir\p"
-	.string "haben ihn heute wieder\n"
-	.string "geflutet. Deine Spuren\p"
-	.string "haben uns gezeigt, wo wir\n"
-	.string "graben mussten.$"
+	.string "haben die Stelle gefunden.\p"
+	.string "Die ganze Zeit hab ich\n"
+	.string "Mira Briefe geschrieben.\p"
+	.string "Ich hätte einfach mal\n"
+	.string "rübergehen sollen.$"
 
 Eichfurt_Arena_Text_Nest:
 	.string "Der Seitenarm bleibt\n"
 	.string "offen. Der Müller will\p"
-	.string "sogar den Steg dahin\n"
-	.string "bauen. Du hast ihm wohl\p"
-	.string "Eindruck gemacht.$"
+	.string "sogar einen Steg bauen.\p"
+	.string "Du hast ihn wohl\n"
+	.string "beeindruckt.$"
 
 Eichfurt_Arena_Text_Stern:
-	.string "Deine Nachtwache haben wir\n"
-	.string "übernommen. Ab heute\p"
-	.string "stehen immer zwei von uns\n"
-	.string "am Gitter. Mit Kaffee,\p"
-	.string "versteht sich.$"
+	.string "Für die Nachtwache haben\n"
+	.string "sich schon vier Leute\p"
+	.string "gemeldet. Zwei aus der\n"
+	.string "Gießerei.\p"
+	.string "Mira bringt den Kaffee.\n"
+	.string "Das hat sie sich nicht\p"
+	.string "nehmen lassen.$"
 
 Eichfurt_Arena_Text_Fenster:
 	.string "Zwei Kiesel tippen gegen\n"
@@ -278,18 +290,20 @@ Eichfurt_Arena_Text_Rinde:
 Eichfurt_Arena_Text_Buch:
 	.string "Tag eins. Quellgrund. Zwei\n"
 	.string "Abdrücke im Lehm.\p"
-	.string "Darunter steht jetzt in\n"
-	.string "krakeliger Schrift:\p"
+	.string "Unten hat er noch etwas\n"
+	.string "dazugekritzelt.\p"
 	.string "Heute sind beide wieder zu\n"
 	.string "Hause.$"
 
 Eichfurt_Arena_Text_Titel:
 	.string "KAPITEL 1\p"
 	.string "Was der Bach behält\p"
-	.string "Zwei Orden. Ein voller\n"
-	.string "Rucksack. Und noch immer\p"
-	.string "fünf Staaten, die du nur\n"
-	.string "von der Karte kennst.$"
+	.string "Zwei Orden. Die ersten\n"
+	.string "beiden auf dem Weg zum\p"
+	.string "Champion.\p"
+	.string "Und noch fünf Staaten, die\n"
+	.string "du nur von der Karte\p"
+	.string "kennst.$"
 
 Eichfurt_Arena_Text_Tal:
 	.string "Ende des ersten Kapitels.\p"
@@ -297,3 +311,40 @@ Eichfurt_Arena_Text_Tal:
 	.string "erkunden und speichern.\p"
 	.string "Dein Freund wartet am Steg\n"
 	.string "in Eichfurt.$"
+
+Eichfurt_Arena_Hoch::
+	lockall
+	goto_if_ne VAR_TAL_PEGEL, 1, Eichfurt_Arena_Ruhe
+	goto_if_not_defeated TRAINER_TAL_KAI, Eichfurt_Arena_Warte
+	playse SE_SWITCH
+	delay 12
+	playse SE_PUDDLE
+	msgbox Eichfurt_Arena_Text_Hoch, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Eichfurt_Arena_Tief::
+	lockall
+	goto_if_ne VAR_TAL_PEGEL, 2, Eichfurt_Arena_Ruhe
+	goto_if_not_defeated TRAINER_TAL_FEE, Eichfurt_Arena_Warte
+	playse SE_SWITCH
+	delay 12
+	playse SE_PUDDLE
+	msgbox Eichfurt_Arena_Text_Tief, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Eichfurt_Arena_Text_Hoch:
+	.string "Eine Welle schwappt über\n"
+	.string "deine Schuhe. Das Ventil\p"
+	.string "springt zurück.\p"
+	.string "Noch mehr Wasser und Kai\n"
+	.string "muss schwimmen.$"
+
+Eichfurt_Arena_Text_Tief:
+	.string "Ein hohles Glucksen. Die\n"
+	.string "Kette am Steg hängt jetzt\p"
+	.string "ganz locker.\p"
+	.string "Du drehst das Rad zurück.\n"
+	.string "Wie kriegst du den Steg\p"
+	.string "nach oben?$"

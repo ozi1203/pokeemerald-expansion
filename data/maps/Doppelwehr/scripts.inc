@@ -123,13 +123,15 @@ Doppelwehr_Text_Sued:
 
 Doppelwehr_Text_SuedAlt:
 	.string "Der Schalter steht auf\n"
-	.string "FREI. Zurück zum südlichen\p"
-	.string "Steg.$"
+	.string "FREI. Bei der Kerbe steht\p"
+	.string "ein Satz.\p"
+	.string "Links kommt Wasser rein,\n"
+	.string "rechts geht es raus.$"
 
 Doppelwehr_Text_Nord:
 	.string "Der Schieber klemmt. In\n"
-	.string "der Führung stecken Haare.\p"
-	.string "Ein ganzer Büschel, noch\n"
+	.string "der Führung steckt ein\p"
+	.string "ganzes Büschel Haare. Noch\n"
 	.string "warm.\p"
 	.string "Du hebst das Gitter an.\n"
 	.string "Kleine Pfoten huschen\p"
@@ -137,8 +139,8 @@ Doppelwehr_Text_Nord:
 
 Doppelwehr_Text_NordAlt:
 	.string "Der Schalter steht auf\n"
-	.string "FREI. Zurück zum südlichen\p"
-	.string "Steg.$"
+	.string "FREI. Zwei Pfeile zeigen\p"
+	.string "zum alten Steg.$"
 
 Doppelwehr_Text_Drei:
 	.string "Hörst du das? Die drei\n"
@@ -166,17 +168,20 @@ Doppelwehr_Text_Wahl:
 	.string "Nest öffnen? Die Mühle\p"
 	.string "hätte dann bis morgen kein\n"
 	.string "Wasser.\p"
-	.string "Bei Nein lassen wir die\n"
-	.string "Mühle langsam anlaufen.\p"
-	.string "Dann halten wir hier die\n"
-	.string "ganze Nacht Wache.$"
+	.string "Wir könnten das Rad auch\n"
+	.string "langsam anlaufen lassen.\p"
+	.string "Dann müssten wir hier die\n"
+	.string "ganze Nacht Wache halten.\p"
+	.string "Was meinst du? Machen wir\n"
+	.string "den Seitenarm auf?$"
 
 Doppelwehr_Text_Nest:
 	.string "Die ersten beiden sind\n"
 	.string "durch. Da ist noch eins!\p"
-	.string "Ich lauf zur Mühle und sag\n"
-	.string "Bescheid. Diesmal erkläre\p"
-	.string "ich es ihnen selbst.$"
+	.string "Ich geh nachher zur Mühle\n"
+	.string "und sag Bescheid. Diesmal\p"
+	.string "erkläre ich es ihnen\n"
+	.string "selbst.$"
 
 Doppelwehr_Text_Wache2:
 	.string "Kurz vor Sonnenaufgang\n"

@@ -1389,7 +1389,7 @@ static void Task_NewGameBirchSpeech_MainSpeech(u8 taskId)
 {
     if (!RunTextPrintersAndIsPrinter0Active())
     {
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Jeden Herbst folgen die Pokémon\ndem Wasser ins Tal.\pDieses Jahr sind ihre Spuren\nschon im Sommer hier.\pIch möchte wissen, warum.\pUnd du willst nach Hohenfels,\nwenn ich richtig gehört habe.\p"));
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Jeden Herbst folgen die Pokémon\ndem Wasser ins Tal.\pDieses Jahr sind ihre Spuren\nschon im Sommer hier.\pIch möchte wissen, warum.\pDein Freund sagt, du willst\nChampion werden.\pDann haben wir ein Stück\nweit denselben Weg.\p"));
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_AndYouAre;
     }

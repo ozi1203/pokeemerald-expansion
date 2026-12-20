@@ -310,13 +310,64 @@ wheel.panel(3,9,10,6,5);wheel.box(4,12,8,1,13);
 wheel.oval(8,6,7,6,1);wheel.oval(8,6,6,5,7);wheel.oval(8,6,4,3,2);
 wheel.box(2,5,13,2,7);wheel.box(7,1,2,10,7);wheel.box(5,1,6,1,8);
 wheel.oval(8,6,2,2,4);wheel.box(7,5,2,1,11);
+const drain=new Sheet();
+drain.pixels.set(wheel.pixels);
+drain.box(7,3,2,6,11);
+drain.line(4,6,8,10,11);drain.line(11,6,7,10,11);
 for(const [name,ground,sites] of [
-  ['Eichfurt_Arena',44,[[6,18],[6,11],[13,10]]],
+  ['Eichfurt_Arena',26,[[6,18],[6,11,true],[13,10],[3,11],[16,10,true]]],
   ['Doppelwehr',1,[[12,21],[14,12]]]
 ]){
   const m=world(name);
-  for(const [x,y] of sites)m.set(x,y,out.block(flat(base,ground),out.cell(wheel,0,0,12)));
+  for(const [x,y,blue] of sites)m.set(x,y,out.block(flat(base,ground),out.cell(blue?drain:wheel,0,0,blue?11:12)),0x3400);
   m.save();
+}
+// The front rim casts a shadow on the water. Use a separate tile below
+// the timber so the walk surface and the collision edge stay aligned.
+{
+  const a=world('Eichfurt_Arena'), port=world('Eichfurt');
+  const edge=new Sheet();
+  edge.box(0,0,16,6,1);edge.box(0,0,16,3,2);edge.box(0,0,16,1,3);
+  edge.box(2,7,9,1,5);edge.box(9,8,6,1,6);edge.box(0,10,5,1,7);
+  const post=new Sheet();
+  post.pixels.set(edge.pixels);
+  post.panel(4,0,8,11,2);post.box(6,0,2,9,3);post.box(4,4,8,3,1);
+  post.box(5,5,6,1,9);post.box(3,10,11,1,8);post.box(2,12,5,1,13);
+  function wet(m,x,y,p){
+    m.set(x,y,out.block(flat(base,27),out.cell(p?post:edge,0,0,7)),0x3400);
+  }
+  for(const [x0,x1,y] of [[6,13,7],[2,7,15],[12,17,15]]){
+    for(let x=x0;x<=x1;x++)wet(a,x,y,x===x0||x===x1);
+  }
+  const cap=new Sheet();
+  cap.oval(8,12,7,3,2);cap.panel(2,4,12,9,3);cap.box(4,4,2,8,4);
+  cap.box(2,8,12,2,1);cap.box(2,8,12,1,9);
+  for(const [r,c] of [[6,1],[5,4],[4,10],[3,3],[2,4]])cap.oval(8,4,r,Math.max(1,r-2),c);
+  for(const [x,y,w,h] of [[1,17,18,4],[2,9,6,6],[12,9,6,6],[6,2,8,5]]){
+    for(const i of [x,x+w-1])for(const j of [y,y+h-1])
+      a.set(i,j,out.block(flat(base,26),out.cell(cap,0,0,6)),0x3400);
+  }
+  const rule=new Sheet();
+  rule.panel(3,0,10,14,10);rule.box(4,1,2,12,5);
+  for(let n=0;n<6;n++)rule.box(6,2*n+2,n%2?3:5,1,1);
+  for(const [x,y,level] of [[1,11,4],[18,10,10]]){
+    const gauge=new Sheet();
+    gauge.pixels.set(rule.pixels);
+    gauge.box(2,level,13,2,7);gauge.box(1,level+2,14,1,11);
+    gauge.box(4,15,7,1,13);
+    a.set(x,y,out.block(flat(base,27),out.cell(gauge,0,0,12)),0x3400);
+  }
+  // Moorings stop before the buildings. Both banks have a through crossing.
+  for(const x of [8,9,26,27]){
+    port.set(x,15,31,0x3400);
+    port.set(x,16,28,0x3400);
+    port.set(x,17,27,0x3400);
+  }
+  for(const x of [21,22])for(let y=15;y<=18;y++)port.set(x,y,26,0x3000);
+  for(const x of [21,22])for(let y=19;y<=22;y++)port.set(x,y,26,0x3000);
+  for(const x of [6,9,21,24,28])for(const dx of [0,1])wet(port,x+dx,29,dx===0);
+  for(const x of [6,21,28])port.set(x+1,28,out.block(flat(base,26),out.cell(cap,0,0,6)),0x3400);
+  a.save();port.save();
 }
 out.save();
 

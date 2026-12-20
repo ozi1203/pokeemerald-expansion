@@ -292,6 +292,8 @@ def check_progression(scripts):
                 visit(arena+key)
                 require(state["VAR_TAL_PEGEL"]==stage,"Skipped trainer")
                 visit(arena+("KAI" if stage==1 else "FEE"))
+                visit(arena+("Hoch" if stage==1 else "Tief"))
+                require(state["VAR_TAL_PEGEL"]==stage,"Wrong sluice")
             visit(arena+key)
             visit(arena+key)
             visit(arena+"Pegel")

@@ -78,10 +78,11 @@ Eichfurt_Text_Moewe:
 	.string "Möwe.$"
 
 Eichfurt_Text_Kalle:
-	.string "Nela hat mir beigebracht,\n"
-	.string "wie man schwimmt. Dann hat\p"
-	.string "sie mir die Rechnung für\n"
-	.string "das nasse Sofa geschickt.$"
+	.string "Das Sofa? Das hat Nela mir\n"
+	.string "zum Geburtstag ersetzt.\p"
+	.string "Ein Schlauchboot zum\n"
+	.string "Aufblasen. Sehr witzig,\p"
+	.string "große Schwester.$"
 
 Eichfurt_Text_Schnell:
 	.string "Ich war in der Mühle. Der\n"
@@ -93,17 +94,22 @@ Eichfurt_Text_Schnell:
 	.string "Nordostufer.$"
 
 Eichfurt_Text_Muede:
-	.string "Falls du mich vor Nela\n"
-	.string "gähnen siehst, tritt mir\p"
-	.string "bitte auf den Fuß.\p"
+	.string "Wenn ich bei Nela gähne,\n"
+	.string "tritt mir bitte auf den\p"
+	.string "Fuß.\p"
 	.string "Und danke, dass du mich\n"
-	.string "schlafen lassen hast.$"
+	.string "hast schlafen lassen.$"
 
 Eichfurt_Text_Akte:
 	.string "Ich hab uns beide als\n"
 	.string "Verfasser eingetragen.\p"
-	.string "Beim nächsten Mal bringst\n"
-	.string "du die Stifte mit.\p"
+	.string "Zwei Orden für dich, mein\n"
+	.string "erster Bericht. Ich seh\p"
+	.string "uns schon auf der\n"
+	.string "Titelseite.\p"
+	.string "Übrigens, das Haus am See\n"
+	.string "kann ich mir immer noch\p"
+	.string "nicht leisten.\p"
 	.string "Schau noch mal am Baum im\n"
 	.string "Quellwald nach. Ich\p"
 	.string "glaube, da war noch\n"

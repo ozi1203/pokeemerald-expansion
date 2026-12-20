@@ -348,13 +348,15 @@ Quellwald_Text_Name:
 	.string "Spitznamen geben?$"
 
 Quellwald_Text_Ausruestung:
-	.string "Dein Pokédex ist bereit.\n"
-	.string "Ich habe zwölf Bälle und\p"
-	.string "sechs Tränke eingepackt.\p"
+	.string "Zwölf Bälle und sechs\n"
+	.string "Tränke. Der Pokédex liegt\p"
+	.string "obenauf.\p"
 	.string "Mit B kannst du laufen.\n"
-	.string "Den Nordweg aus dem Dorf\p"
-	.string "kennst du? Über Mühlsteg\n"
-	.string "geht es nach Hohenfels.$"
+	.string "Unter KARTE findest du\p"
+	.string "dein Feldbuch.\p"
+	.string "Nimm den Nordweg im Dorf.\n"
+	.string "Über Mühlsteg geht es nach\p"
+	.string "Hohenfels.$"
 
 Quellwald_Rinde::
 	lockall
