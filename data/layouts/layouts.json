@@ -9327,8 +9327,8 @@
     {
       "id": "LAYOUT_QUELLGRUND",
       "name": "Quellgrund_Layout",
-      "width": 40,
-      "height": 36,
+      "width": 38,
+      "height": 34,
       "primary_tileset": "gTileset_TalBase",
       "secondary_tileset": "gTileset_TalDetail",
       "border_filepath": "data/layouts/Quellgrund/border.bin",
@@ -9338,8 +9338,8 @@
     {
       "id": "LAYOUT_QUELLWALD",
       "name": "Quellwald_Layout",
-      "width": 30,
-      "height": 36,
+      "width": 28,
+      "height": 30,
       "primary_tileset": "gTileset_TalBase",
       "secondary_tileset": "gTileset_TalDetail",
       "border_filepath": "data/layouts/Quellwald/border.bin",
@@ -9349,8 +9349,8 @@
     {
       "id": "LAYOUT_QUELLPFAD",
       "name": "Quellpfad_Layout",
-      "width": 40,
-      "height": 54,
+      "width": 32,
+      "height": 40,
       "primary_tileset": "gTileset_TalBase",
       "secondary_tileset": "gTileset_TalDetail",
       "border_filepath": "data/layouts/Quellpfad/border.bin",
@@ -9360,8 +9360,8 @@
     {
       "id": "LAYOUT_MUEHLSTEG",
       "name": "Muehlsteg_Layout",
-      "width": 40,
-      "height": 32,
+      "width": 38,
+      "height": 30,
       "primary_tileset": "gTileset_TalBase",
       "secondary_tileset": "gTileset_TalDetail",
       "border_filepath": "data/layouts/Muehlsteg/border.bin",
@@ -9371,8 +9371,8 @@
     {
       "id": "LAYOUT_WINDGRAT",
       "name": "Windgrat_Layout",
-      "width": 40,
-      "height": 54,
+      "width": 32,
+      "height": 40,
       "primary_tileset": "gTileset_TalBase",
       "secondary_tileset": "gTileset_TalDetail",
       "border_filepath": "data/layouts/Windgrat/border.bin",
@@ -9382,8 +9382,8 @@
     {
       "id": "LAYOUT_HOHENFELS",
       "name": "Hohenfels_Layout",
-      "width": 40,
-      "height": 42,
+      "width": 38,
+      "height": 40,
       "primary_tileset": "gTileset_TalBase",
       "secondary_tileset": "gTileset_TalDetail",
       "border_filepath": "data/layouts/Hohenfels/border.bin",
@@ -9597,6 +9597,105 @@
       "secondary_tileset": "gTileset_TalDetail",
       "border_filepath": "data/layouts/Hohenfels_Arena/border.bin",
       "blockdata_filepath": "data/layouts/Hohenfels_Arena/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SCHIEFERWEG",
+      "name": "Schieferweg_Layout",
+      "width": 32,
+      "height": 40,
+      "primary_tileset": "gTileset_TalBase",
+      "secondary_tileset": "gTileset_TalDetail",
+      "border_filepath": "data/layouts/Schieferweg/border.bin",
+      "blockdata_filepath": "data/layouts/Schieferweg/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DOPPELWEHR",
+      "name": "Doppelwehr_Layout",
+      "width": 32,
+      "height": 32,
+      "primary_tileset": "gTileset_TalBase",
+      "secondary_tileset": "gTileset_TalDetail",
+      "border_filepath": "data/layouts/Doppelwehr/border.bin",
+      "blockdata_filepath": "data/layouts/Doppelwehr/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DOPPELWEHR_STATION",
+      "name": "Doppelwehr_Station_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_TalBase",
+      "secondary_tileset": "gTileset_TalRoom",
+      "border_filepath": "data/layouts/Doppelwehr_Station/border.bin",
+      "blockdata_filepath": "data/layouts/Doppelwehr_Station/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ERLENAU",
+      "name": "Erlenau_Layout",
+      "width": 32,
+      "height": 34,
+      "primary_tileset": "gTileset_TalBase",
+      "secondary_tileset": "gTileset_TalDetail",
+      "border_filepath": "data/layouts/Erlenau/border.bin",
+      "blockdata_filepath": "data/layouts/Erlenau/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EICHFURT",
+      "name": "Eichfurt_Layout",
+      "width": 36,
+      "height": 34,
+      "primary_tileset": "gTileset_TalBase",
+      "secondary_tileset": "gTileset_TalDetail",
+      "border_filepath": "data/layouts/Eichfurt/border.bin",
+      "blockdata_filepath": "data/layouts/Eichfurt/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EICHFURT_HEILHAUS",
+      "name": "Eichfurt_Heilhaus_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_TalBase",
+      "secondary_tileset": "gTileset_TalRoom",
+      "border_filepath": "data/layouts/Eichfurt_Heilhaus/border.bin",
+      "blockdata_filepath": "data/layouts/Eichfurt_Heilhaus/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EICHFURT_MARKT",
+      "name": "Eichfurt_Markt_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_TalBase",
+      "secondary_tileset": "gTileset_TalRoom",
+      "border_filepath": "data/layouts/Eichfurt_Markt/border.bin",
+      "blockdata_filepath": "data/layouts/Eichfurt_Markt/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EICHFURT_WERFT",
+      "name": "Eichfurt_Werft_Layout",
+      "width": 12,
+      "height": 10,
+      "primary_tileset": "gTileset_TalBase",
+      "secondary_tileset": "gTileset_TalRoom",
+      "border_filepath": "data/layouts/Eichfurt_Werft/border.bin",
+      "blockdata_filepath": "data/layouts/Eichfurt_Werft/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EICHFURT_ARENA",
+      "name": "Eichfurt_Arena_Layout",
+      "width": 20,
+      "height": 22,
+      "primary_tileset": "gTileset_TalBase",
+      "secondary_tileset": "gTileset_TalDetail",
+      "border_filepath": "data/layouts/Eichfurt_Arena/border.bin",
+      "blockdata_filepath": "data/layouts/Eichfurt_Arena/map.bin",
       "layout_version": "emerald"
     }
   ]

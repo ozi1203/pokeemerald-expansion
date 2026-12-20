@@ -3175,6 +3175,62 @@ bool8 IsPokemonStorageFull(void)
 
 const u8 *GetSpeciesName(enum Species species)
 {
+    switch (species)
+    {
+    case SPECIES_TURTWIG: return COMPOUND_STRING("Chelast");
+    case SPECIES_GROTLE: return COMPOUND_STRING("Chelcarain");
+    case SPECIES_FENNEKIN: return COMPOUND_STRING("Fynx");
+    case SPECIES_BRAIXEN: return COMPOUND_STRING("Rutena");
+    case SPECIES_PIPLUP: return COMPOUND_STRING("Plinfa");
+    case SPECIES_PRINPLUP: return COMPOUND_STRING("Pliprin");
+    case SPECIES_EEVEE: return COMPOUND_STRING("Evoli");
+    case SPECIES_ROCKRUFF: return COMPOUND_STRING("Wuffels");
+    case SPECIES_RALTS: return COMPOUND_STRING("Trasla");
+    case SPECIES_KIRLIA: return COMPOUND_STRING("Kirlia");
+    case SPECIES_GOOMY: return COMPOUND_STRING("Viscora");
+    case SPECIES_SNORUNT: return COMPOUND_STRING("Schneppke");
+    case SPECIES_STARLY: return COMPOUND_STRING("Staralili");
+    case SPECIES_STARAVIA: return COMPOUND_STRING("Staravia");
+    case SPECIES_BIDOOF: return COMPOUND_STRING("Bidiza");
+    case SPECIES_SHINX: return COMPOUND_STRING("Sheinux");
+    case SPECIES_LUXIO: return COMPOUND_STRING("Luxio");
+    case SPECIES_MACHOP: return COMPOUND_STRING("Machollo");
+    case SPECIES_NUMEL: return COMPOUND_STRING("Camaub");
+    case SPECIES_FLETCHLING: return COMPOUND_STRING("Dartiri");
+    case SPECIES_BUDEW: return COMPOUND_STRING("Knospi");
+    case SPECIES_ROGGENROLA: return COMPOUND_STRING("Kiesling");
+    case SPECIES_SKIDDO: return COMPOUND_STRING("Mähikel");
+    case SPECIES_SWABLU: return COMPOUND_STRING("Wablu");
+    case SPECIES_WOOPER: return COMPOUND_STRING("Felino");
+    case SPECIES_TIMBURR: return COMPOUND_STRING("Praktibalk");
+    case SPECIES_NOSEPASS: return COMPOUND_STRING("Nasgnet");
+    case SPECIES_KLINK: return COMPOUND_STRING("Klikk");
+    case SPECIES_BRONZOR: return COMPOUND_STRING("Bronzel");
+    case SPECIES_ARON: return COMPOUND_STRING("Stollunior");
+    case SPECIES_MAGNEMITE: return COMPOUND_STRING("Magnetilo");
+    case SPECIES_PAWNIARD: return COMPOUND_STRING("Gladiantri");
+    case SPECIES_SEEDOT: return COMPOUND_STRING("Samurzel");
+    case SPECIES_WURMPLE: return COMPOUND_STRING("Waumpel");
+    case SPECIES_TAILLOW: return COMPOUND_STRING("Schwalbini");
+    case SPECIES_GEODUDE: return COMPOUND_STRING("Kleinstein");
+    case SPECIES_MINCCINO: return COMPOUND_STRING("Picochilla");
+    case SPECIES_SANDSHREW: return COMPOUND_STRING("Sandan");
+    case SPECIES_LITLEO: return COMPOUND_STRING("Leufeo");
+    case SPECIES_FLAAFFY: return COMPOUND_STRING("Waaty");
+    case SPECIES_WINGULL: return COMPOUND_STRING("Wingull");
+    case SPECIES_BUIZEL: return COMPOUND_STRING("Bamelin");
+    case SPECIES_CORPHISH: return COMPOUND_STRING("Krebscorps");
+    case SPECIES_BARBOACH: return COMPOUND_STRING("Schmerbe");
+    case SPECIES_GOLDEEN: return COMPOUND_STRING("Goldini");
+    case SPECIES_CUTIEFLY: return COMPOUND_STRING("Wommel");
+    case SPECIES_DEERLING: return COMPOUND_STRING("Sesokitz");
+    case SPECIES_PSYDUCK: return COMPOUND_STRING("Enton");
+    case SPECIES_CHINCHOU: return COMPOUND_STRING("Lampi");
+    case SPECIES_FLOATZEL: return COMPOUND_STRING("Bojelin");
+    case SPECIES_ODDISH: return COMPOUND_STRING("Myrapla");
+    case SPECIES_AXEW: return COMPOUND_STRING("Milza");
+    default: break;
+    }
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].speciesName[0] == 0)
         return gSpeciesInfo[SPECIES_NONE].speciesName;

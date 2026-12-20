@@ -84,6 +84,28 @@ def check_world(maps, layouts):
         sides = {"up": [(x, 0) for x in range(w)], "down": [(x, h-1) for x in range(w)],
                  "left": [(0, y) for y in range(h)], "right": [(w-1, y) for y in range(h)]}
         connections = {c["direction"]: c for c in m["connections"] or []}
+        if name in ("Muehlsteg","Hohenfels","Doppelwehr"):
+            start = next(p for p in sides["down"] if p in walkable)
+            require(not (set(sides["up"]) & flood(start,walkable)), name + " gate bypass")
+            gate = next(e for e in m["object_events"] if e["flag"] != "0")
+            walkable.add(position(gate))
+        if name == "Eichfurt_Arena":
+            # Validate reachability after each physical change, including the exit.
+            start = (9,20)
+            switches = [(6,18),(6,11),(13,10),(9,3)]
+            for index,(x,y,b,d) in enumerate([(4,15,2,2),(8,12,4,2),(12,7,2,2)]):
+                region = flood(start,walkable)
+                require(adjacent(switches[index]) & region and not (adjacent(switches[index+1]) & region), "Lock sequence")
+                walkable.update((i,j) for i in range(x,x+b) for j in range(y,y+d))
+                require(f"setmetatileinrange {x}, {y}, {x+b-1}, {y+d-1}, 44, FALSE, 3" in read("data/maps/Eichfurt_Arena/scripts.inc"),"Steg")
+        if name in ("Quellpfad","Windgrat","Schieferweg","Erlenau"):
+            for o in m["object_events"]:
+                if o["script"].split("_")[-1] not in ("JON","PIT","ARNE","LIO","ILO"):
+                    continue
+                sign = 1 if o["movement_type"].endswith("RIGHT") else -1
+                sight = {(o["x"]+sign*i,o["y"]) for i in range(1,1+int(o["trainer_sight_or_berry_tree_id"]))}
+                start = next(p for p in sides["down"] if p in walkable)
+                require(sight<=walkable and not (set(sides["up"]) & flood(start,walkable-sight)), o["script"]+" bypass")
         if name == "Quellgrund":
             blocked = flood((21, 25), walkable)
             require(not blocked.intersection(sides["up"]) and (0, 17) in blocked,
@@ -139,7 +161,10 @@ def check_story(scripts):
     require(len(cohort) == 9, "Duplicate partners")
     opponents = re.findall(r"trainerbattle_single (TRAINER_TAL_\w+)", scripts)
     teams = read("src/data/trainers.party")
-    require(len(set(opponents)) == 9 and all(f"=== {t} ===" in teams for t in opponents), "Teams")
+    aliases = dict(re.findall(r"^#define (TRAINER_TAL_\w+) (TRAINER_\w+)$", read("include/constants/opponents.h"), re.M))
+    ids = [aliases.get(t,t) for t in opponents]
+    require(len(set(ids)) == len(ids) == 27 and all(teams.count(f"=== {t} ===")==1 for t in ids), "Teams")
+    require(scripts.count("Ende des ersten Kapitels.")==1 and "Ende des ersten Kapitels." in read("data/maps/Eichfurt_Arena/scripts.inc"),"Premature ending")
     for i in range(3):
         part = scripts.split(f"Hohenfels_Arena_Klang{i}::")[1].split("addvar VAR_TAL_CHIMES, 1")[0]
         require(all("goto_if_not_defeated TRAINER_TAL_" + k in part for k in ["KIM", "OLE"]), "Trial")
@@ -164,6 +189,7 @@ def check_progression(scripts):
         pc = labels[label]
         answer = iter(answers)
         result = {}
+        stack = []
         for step in range(250):
             pc += 1
             if code[pc].endswith(":"):
@@ -171,12 +197,17 @@ def check_progression(scripts):
             command, *args = code[pc].replace(",", "").split()
             if command == "end":
                 return result
-            if command == "goto":
+            if command == "call" and args[0].startswith(("Doppelwehr_","Eichfurt_Arena_")):
+                stack.append(pc)
+                pc = labels[args[0]]
+            elif command == "return":
+                pc = stack.pop()
+            elif command == "goto":
                 pc = labels[args[0]]
             elif command.startswith("goto_if_"):
                 test = command[8:]
-                if test in ("defeated", "set", "not_defeated"):
-                    jump = (args[0] in flags) != (test == "not_defeated")
+                if test in ("defeated", "set", "not_defeated", "unset"):
+                    jump = (args[0] in flags) != (test in ("not_defeated","unset"))
                 else:
                     value = args[1]
                     jump = comparisons[test](state.get(args[0], 0), int(value) if value.isdigit() else value)
@@ -237,16 +268,48 @@ def check_progression(scripts):
             require(badge in visit(arena + "Mira") and state["VAR_TAL_JOURNAL"] == 1, "Retry")
             require(badge not in visit(arena + "Mira"), "Repeated reward")
     require(solutions == [(0, 2, 1)], "Unexpected arena solution")
-    print("OK: 9 choices with cancellation and 108 simulated arena paths")
+    for choice, mill, clue in product(("YES","NO"),("YES","NO"),(0,1)):
+        flags,state=set(),{"VAR_TAL_RELIC":clue}
+        visit("Muehlsteg_Muehle_Brot",[mill])
+        require("FLAG_UNUSED_0x268" in flags,"Mill")
+        visit("Hohenfels_Archiv_Freund")
+        require("FLAG_UNUSED_0x269" not in flags,"Pass before 1")
+        flags.add(badge)
+        state["VAR_TAL_JOURNAL"]=1
+        visit("Hohenfels_Archiv_Freund")
+        require("FLAG_UNUSED_0x269" in flags and state["VAR_TAL_JOURNAL"]==2,"Pass")
+        visit("Doppelwehr_Nord")
+        visit("Doppelwehr_Freund")
+        require("FLAG_UNUSED_0x26C" not in flags, "Gate")
+        visit("Doppelwehr_Sued")
+        visit("Doppelwehr_Freund",[choice])
+        require("FLAG_UNUSED_0x26C" in flags and state["VAR_TAL_JOURNAL"]==3 and state["VAR_TAL_FLUSS"]==(1 if choice=="YES" else 2), "River")
+        arena="Eichfurt_Arena_"
+        final=arena+"Nela"
+        for stage, key in enumerate(("Einlass","Quer","Ober")):
+            require("battle" not in visit(final), "Skipped locks")
+            if stage:
+                visit(arena+key)
+                require(state["VAR_TAL_PEGEL"]==stage,"Skipped trainer")
+                visit(arena+("KAI" if stage==1 else "FEE"))
+            visit(arena+key)
+            visit(arena+key)
+            visit(arena+"Pegel")
+            require(state["VAR_TAL_PEGEL"]==stage+1,"Lock or reload")
+        goal="FLAG_BADGE02_GET"
+        require("battle" in visit(final,win=False) and goal not in flags and state["VAR_TAL_JOURNAL"]==3,"Loss")
+        require(goal in visit(final) and state["VAR_TAL_JOURNAL"]==4,"Chapter")
+        require(not visit(final),"Duplicate badge")
+    print("OK: 9 choices, 108 bell trials, 8 branching chapter paths with retries")
 
 
 def main():
     groups = json.loads(read("data/maps/map_groups.json"))
     names = [name for key in groups["group_order"] for name in groups[key]
-             if name.startswith(("Quell", "Windgrat", "Hohenfels", "Muehlsteg"))]
+             if name.startswith(("Quell", "Windgrat", "Hohenfels", "Muehlsteg", "Doppelwehr", "Schieferweg", "Erlenau", "Eichfurt"))]
     maps = {name: json.loads(read(f"data/maps/{name}/map.json")) for name in names}
     by_id = {m["id"]: m for m in maps.values()}
-    require(len(names) == len(by_id) == 25, "Missing or duplicate maps")
+    require(len(names) == len(by_id) == 34, "Missing or duplicate maps")
     layouts = {l["id"]: l for l in json.loads(read("data/layouts/layouts.json"))["layouts"]}
     includes = read("data/event_scripts.s")
     scripts = ""
@@ -262,7 +325,7 @@ def main():
     check_story(scripts)
     check_progression(scripts)
     counts = [sum(len(m[k]) for m in maps.values()) for k in ("object_events", "warp_events")]
-    print(f"OK: {len(maps)} maps, {counts[0]} objects, {counts[1]} warps, 9 partners and first badge")
+    print(f"OK: {len(maps)} maps, {counts[0]} objects, {counts[1]} warps, 9 partners and two badges")
 
 
 if __name__ == "__main__":

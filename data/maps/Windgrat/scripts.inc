@@ -122,18 +122,71 @@ Windgrat_Text_Dose:
 
 Windgrat_Text_Ort:
 	.string "WINDGRAT\p"
-	.string "Unterstand an der\n"
-	.string "mittleren Kehre. Auf lose\p"
-	.string "Steine achten!$"
+	.string "Bei Felssturz nur den\n"
+	.string "gesicherten Steig nehmen.\p"
+	.string "Auf halber Höhe kannst du\n"
+	.string "rasten.$"
 
 Windgrat_Text_Blick:
-	.string "Unter dir liegt Hohenfels.\n"
-	.string "Die Abendsonne spiegelt\p"
-	.string "sich in Hunderten\n"
-	.string "Fenstern.$"
+	.string "Über den Dächern hängt ein\n"
+	.string "dünner Faden Rauch. Die\p"
+	.string "Gießerei hat Frühschicht.$"
 
 Windgrat_Text_Echo:
 	.string "Eine alte Glocke. Zwei\n"
 	.string "Töne hängen in der Luft.\p"
 	.string "Aus der Stadt antwortet\n"
 	.string "ein dritter.$"
+
+Windgrat_VEIT::
+	trainerbattle_single TRAINER_TAL_VEIT, Windgrat_Text_VEITHallo, Windgrat_Text_VEITSieg
+	msgbox Windgrat_Text_VEITTipp, MSGBOX_AUTOCLOSE
+	end
+
+Windgrat_IDA::
+	trainerbattle_single TRAINER_TAL_IDA, Windgrat_Text_IDAHallo, Windgrat_Text_IDASieg
+	msgbox Windgrat_Text_IDATipp, MSGBOX_AUTOCLOSE
+	end
+
+Windgrat_RUDI::
+	trainerbattle_single TRAINER_TAL_RUDI, Windgrat_Text_RUDIHallo, Windgrat_Text_RUDISieg
+	msgbox Windgrat_Text_RUDITipp, MSGBOX_AUTOCLOSE
+	end
+
+Windgrat_Text_VEITHallo:
+	.string "Der Umweg lohnt sich. Wenn\n"
+	.string "du an mir vorbeikommst.$"
+
+Windgrat_Text_VEITSieg:
+	.string "Ich sollte mich wohl\n"
+	.string "besser setzen.$"
+
+Windgrat_Text_VEITTipp:
+	.string "Oben im Gebüsch liegt noch\n"
+	.string "eine Kiste.$"
+
+Windgrat_Text_IDAHallo:
+	.string "Bis hierher war ich\n"
+	.string "schneller als mein\p"
+	.string "Schatten.$"
+
+Windgrat_Text_IDASieg:
+	.string "Jetzt hat er mich.$"
+
+Windgrat_Text_IDATipp:
+	.string "Die Aussicht ist am\n"
+	.string "schönsten, wenn die\p"
+	.string "Glocken läuten.$"
+
+Windgrat_Text_RUDIHallo:
+	.string "Den linken Weg nehm ich\n"
+	.string "nur, wenn ich trainieren\p"
+	.string "will.$"
+
+Windgrat_Text_RUDISieg:
+	.string "Du offenbar auch.$"
+
+Windgrat_Text_RUDITipp:
+	.string "Die kleinen Steine rollen\n"
+	.string "vor den großen. Achte auf\p"
+	.string "das Geräusch.$"

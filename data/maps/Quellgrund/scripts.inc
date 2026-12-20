@@ -62,7 +62,7 @@ Quellgrund_Freund::
 	goto_if_set FLAG_SYS_POKEMON_GET, Quellgrund_Reise
 	goto_if_ge VAR_QUELLGRUND_SURVEY, 3, Quellgrund_Wald
 	goto_if_eq VAR_QUELLGRUND_SURVEY, 2, Quellgrund_Zeichen
-	setvar VAR_QUELLGRUND_SURVEY, 1
+	setvar VAR_QUELLGRUND_SURVEY, 2
 	msgbox Quellgrund_Text_Steine, MSGBOX_NPC
 	end
 Quellgrund_Zeichen:
@@ -98,8 +98,10 @@ Quellgrund_Text_Station:
 	.string "Quellwald.$"
 
 Quellgrund_Text_Norden:
-	.string "Quellpfad nach Mühlsteg.\n"
-	.string "Folge den hellen Steinen.$"
+	.string "QUELLPFAD\p"
+	.string "Über die Stege nach\n"
+	.string "Mühlsteg. Am ersten Steg\p"
+	.string "wartet Jon.$"
 
 Quellgrund_Text_Wacht:
 	.string "Ohne Partner darfst du\n"
@@ -158,19 +160,20 @@ Quellgrund_Text_Kira:
 	.string "aussehen wie Berge.$"
 
 Quellgrund_Text_Steine:
-	.string "Ich hatte nur zwei Steine\n"
-	.string "dabei. Der nächste wäre\p"
-	.string "ein Apfel gewesen.\p"
-	.string "Am Steg sind wieder\n"
-	.string "Spuren. Wacholder ist\p"
-	.string "schon im Wald.\p"
-	.string "Über die Brücke, dann\n"
-	.string "immer nach links. Ich hole\p"
-	.string "mein Feldbuch.$"
+	.string "Du lebst ja! Ich hatte nur\n"
+	.string "noch einen Apfel zum\p"
+	.string "Werfen.\p"
+	.string "Am Ostufer der Brücke sind\n"
+	.string "Spuren im Lehm. Schau\p"
+	.string "direkt unters Schild.\p"
+	.string "Wacholder ist schon auf\n"
+	.string "der Lichtung. Ich hol mein\p"
+	.string "Feldbuch.$"
 
 Quellgrund_Text_Schild:
-	.string "Am Ostufer. Direkt unter\n"
-	.string "dem Schild an der Brücke!$"
+	.string "Am Ostufer der Brücke.\n"
+	.string "Unter dem Schild. Lauf\p"
+	.string "bloß nicht mitten durch!$"
 
 Quellgrund_Text_Weiter:
 	.string "Du hast sie gefunden? Dann\n"
@@ -183,9 +186,9 @@ Quellgrund_Text_Pass:
 	.string "sehen uns oben!$"
 
 Quellgrund_Text_Abend:
-	.string "Du hast ihn wirklich. Darf\n"
-	.string "ich ihn kurz halten? Nur\p"
-	.string "bis zur Brücke.$"
+	.string "Darf ich ihn kurz halten?\n"
+	.string "Nur bis zur Brücke. Danach\p"
+	.string "gehört er wieder dir.$"
 
 Quellgrund_Text_Fuss:
 	.string "Zwei kleine Abdrücke vor\n"

@@ -55,9 +55,10 @@ Hohenfels_Text_Brunnen:
 
 Hohenfels_Text_Ort:
 	.string "HOHENFELS\p"
-	.string "Arena im Norden, Archiv im\n"
-	.string "Westen. Das rote Kreuz\p"
-	.string "zeigt den Weg zur Heilung.$"
+	.string "Arena im Norden, Archiv\n"
+	.string "westlich vom Brunnen. Der\p"
+	.string "Nordpass führt nach\n"
+	.string "Eichfurt.$"
 
 Hohenfels_Text_Arena:
 	.string "ARENA HOHENFELS\p"
@@ -86,10 +87,10 @@ Hohenfels_Text_Stahl:
 	.string "Gegner selbst ansprechen.$"
 
 Hohenfels_Text_Hilfe:
-	.string "Den Stahl knackst du mit\n"
-	.string "Feuer, Boden oder Kampf.\p"
-	.string "Auf dem Pass findest du\n"
-	.string "alle drei.$"
+	.string "Ein Feuerpartner? Schön.\n"
+	.string "Miras erstes Teammitglied\p"
+	.string "steckt Hitze aber gut weg.\n"
+	.string "Schau dich am Windgrat um.$"
 
 Hohenfels_Text_Namen:
 	.string "Wenn jemand hier geboren\n"
@@ -106,3 +107,32 @@ Hohenfels_Text_Mut:
 	.string "gebraucht. Mira hat sich\p"
 	.string "bei jedem meinen Namen\n"
 	.string "gemerkt.$"
+
+Hohenfels_Grenze::
+	goto_if_set FLAG_BADGE01_GET, Hohenfels_Brief
+	msgbox Hohenfels_Text_Zu, MSGBOX_NPC
+	end
+Hohenfels_Brief:
+	msgbox Hohenfels_Text_Brief, MSGBOX_NPC
+	end
+
+Hohenfels_Nord::
+	msgbox Hohenfels_Text_Nord, MSGBOX_SIGN
+	end
+
+Hohenfels_Text_Zu:
+	.string "Der Steig ist gesperrt.\n"
+	.string "Die Gießerei prüft die\p"
+	.string "Rohre. Frag Mira in der\n"
+	.string "Arena.$"
+
+Hohenfels_Text_Brief:
+	.string "Ein Notenblatt? Der Junge\n"
+	.string "im Archiv sucht genau so\p"
+	.string "eins. Westlich vom\n"
+	.string "Brunnen.$"
+
+Hohenfels_Text_Nord:
+	.string "SCHIEFERWEG\p"
+	.string "Zum Nordtor links an der\n"
+	.string "Arena vorbei.$"

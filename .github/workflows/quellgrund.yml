@@ -1,32 +1,58 @@
-name: Quellgrund
+name: Quellgrund Kapitel 1
 on:
   push:
-    branches: ['quellgrund/entwurf-gebaeude']
+    branches: ['quellgrund/v0.5']
+    paths-ignore: ['**.md','docs/**']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  emerald:
+  chapter:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      build: ${{ steps.rom.outputs.result }}
+      walk: ${{ steps.walk.outputs.result }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Validate maps and chapter events
+      - name: Karten, Sperren, beide Orden
         run: python3 tools/quellgrund/check.py
-      - name: Install build dependencies
+      - name: Toolchain und mGBA
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev
-      - name: Build Emerald
+          sudo apt-get -qq update > /tmp/apt.log 2>&1 || { tail /tmp/apt.log; exit 1; }
+          sudo apt-get -qq install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev libmgba-dev >> /tmp/apt.log 2>&1 || { tail /tmp/apt.log; exit 1; }
+      - name: ROM und freier Platz
+        id: rom
         run: |
-          make -j4 -O all > /tmp/compile.log 2>&1 || { tail -100 /tmp/compile.log; exit 1; }
-          tail -10 /tmp/compile.log
-          test -s pokeemerald.gba
-      - name: Visit the clinic, market and arena in mGBA
+          if ! make -j4 -O all > /tmp/compile.log 2>&1; then
+            grep -Ei 'error:|failed|undefined reference|not found|fatal|\*\*\*' /tmp/compile.log | head -15 || true
+            echo "result=$(grep -Ei 'error:|undefined reference|not found|fatal|\*\*\*' /tmp/compile.log | head -1 | cut -c1-160)" >> "$GITHUB_OUTPUT"
+            tail -10 /tmp/compile.log
+            exit 1
+          fi
+          arm-none-eabi-objcopy -O binary pokeemerald.elf /tmp/unpadded
+          size=$(stat -c%s /tmp/unpadded)
+          echo "result=ROM $size bytes, free $((33554432-size))" >> "$GITHUB_OUTPUT"
+          echo "ROM $size bytes, free $((33554432-size))" >> "$GITHUB_STEP_SUMMARY"
+          grep -E '^ *[EI]?W?RAM:|^ *ROM:' /tmp/compile.log || true
+      - name: Emulator
+        id: walk
         run: |
-          sudo apt-get install -y --no-install-recommends libmgba-dev
           cc -O2 tools/quellgrund/walk.c -lmgba -o /tmp/walk
           arm-none-eabi-nm pokeemerald.elf > /tmp/valley-symbols
           symbol() { awk -v label="$1" '$3==label {print $1}' /tmp/valley-symbols; }
-          timeout 120 /tmp/walk pokeemerald.gba "$(symbol gSaveBlock1Ptr)" "$(symbol gPartiesCount)" "$(symbol gMain)"
+          result=0
+          timeout 420 /tmp/walk pokeemerald.gba "$(symbol gSaveBlock1Ptr)" "$(symbol gPartiesCount)" "$(symbol gMain)" > /tmp/trip 2>&1 || result=$?
+          tail -10 /tmp/trip
+          echo "result=$(tail -2 /tmp/trip | tr '\n' ' ' | cut -c1-180)" >> "$GITHUB_OUTPUT"
+          exit "$result"
+  report:
+    needs: chapter
+    if: always()
+    runs-on: ubuntu-latest
+    name: "${{ needs.chapter.outputs.build }} · ${{ needs.chapter.outputs.walk }}"
+    steps:
+      - run: echo 'Details im Testprotokoll'
+

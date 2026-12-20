@@ -50,6 +50,9 @@
 #include "constants/battle_frontier.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/vars.h"
+#include "constants/flags.h"
+#include "constants/region_map_sections.h"
 
 // Menu actions
 enum
@@ -69,6 +72,7 @@ enum
     MENU_ACTION_PYRAMID_BAG,
     MENU_ACTION_DEBUG,
     MENU_ACTION_DEXNAV,
+    MENU_ACTION_TAL,
 };
 
 // Save status
@@ -189,8 +193,150 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
 
 static const u8 sText_MenuDebug[] = _("DEBUG");
 
+// Field notebook. The 18x16 overlay fits below the start menu's tile bank.
+static EWRAM_DATA u8 sTalWindow = 0;
+static EWRAM_DATA u8 sTalPage = 0;
+
+static const struct WindowTemplate sTalTemplate = {
+    .bg = 0, .tilemapLeft = 2, .tilemapTop = 2, .width = 18, .height = 16,
+    .paletteNum = 15, .baseBlock = 8,
+};
+static const u8 sTalTitle[] = _("KARTE");
+static const u8 *const sTalNames[] = {
+    COMPOUND_STRING("Quellwald"), COMPOUND_STRING("Quellgrund"),
+    COMPOUND_STRING("Quellpfad"), COMPOUND_STRING("Mühlsteg"),
+    COMPOUND_STRING("Windgrat"), COMPOUND_STRING("Hohenfels"),
+    COMPOUND_STRING("Schieferweg"), COMPOUND_STRING("Doppelwehr"),
+    COMPOUND_STRING("Erlenau"), COMPOUND_STRING("Eichfurt"),
+};
+static const u8 *const sTalGuide[] = {
+    COMPOUND_STRING("Zum Steg im Dorf"),
+    COMPOUND_STRING("Schild am Ostufer"),
+    COMPOUND_STRING("Wacholder im Wald"),
+    COMPOUND_STRING("Bäcker in der Mühle"),
+    COMPOUND_STRING("Mira in Hohenfels"),
+    COMPOUND_STRING("Archiv am Brunnen"),
+    COMPOUND_STRING("Wehr hinterm Pass"),
+    COMPOUND_STRING("Nela in Eichfurt"),
+    COMPOUND_STRING("Zurück ins Tal"),
+};
+static u8 TalGoal(void)
+{
+    if (FlagGet(FLAG_BADGE02_GET)) return 8;
+    if (VarGet(VAR_TAL_JOURNAL) >= 3) return 7;
+    if (VarGet(VAR_TAL_JOURNAL) == 2) return 6;
+    if (FlagGet(FLAG_BADGE01_GET)) return 5;
+    if (FlagGet(FLAG_UNUSED_0x268)) return 4;
+    if (FlagGet(FLAG_SYS_POKEMON_GET)) return 3;
+    if (VarGet(VAR_QUELLGRUND_SURVEY) >= 3) return 2;
+    if (VarGet(VAR_QUELLGRUND_SURVEY) == 2) return 1;
+    return 0;
+}
+static void TalPrint(u8 x, u8 y, const u8 *str)
+{
+    AddTextPrinterParameterized(sTalWindow, FONT_SMALL, str, x, y, TEXT_SKIP_DRAW, NULL);
+}
+static void TalDot(u8 x, u8 y, u8 w, u8 h, u8 col)
+{
+    FillWindowPixelRect(sTalWindow, PIXEL_FILL(col), x, y, w, h);
+}
+static void DrawTalPage(void)
+{
+    static const u8 sections[] = {
+        MAPSEC_QUELLWALD, MAPSEC_QUELLGRUND, MAPSEC_QUELLPFAD, MAPSEC_MUEHLSTEG,
+        MAPSEC_WINDGRAT, MAPSEC_HOHENFELS, MAPSEC_SCHIEFERWEG, MAPSEC_DOPPELWEHR,
+        MAPSEC_ERLENAU, MAPSEC_EICHFURT
+    };
+    static const u8 xs[] = {7, 33, 33, 29, 21, 21, 27, 21, 15, 15};
+    u32 i;
+    FillWindowPixelBuffer(sTalWindow, PIXEL_FILL(TEXT_COLOR_WHITE));
+    if (sTalPage == 0)
+    {
+        TalPrint(4, 0, COMPOUND_STRING("HOCHLANDKANTONE"));
+        for (i = 0; i < 9; i++)
+        {
+            u8 y = 88 - 8*i;
+            u8 j = i + 1;
+            u8 x = min(xs[i],xs[j]);
+            TalDot(x, y, max(xs[i],xs[j])-x+1, 1, TEXT_COLOR_GREEN);
+            TalDot(xs[j], y-8, 1, 9, TEXT_COLOR_GREEN);
+        }
+        for (i = 0; i < ARRAY_COUNT(xs); i++)
+        {
+            u8 y = 88 - 8*i;
+            bool32 here = sections[i] == gMapHeader.regionMapSectionId;
+            TalDot(xs[i]-2, y-2, 5, 5, here ? TEXT_COLOR_RED : TEXT_COLOR_DARK_GRAY);
+            if (!here)
+                TalDot(xs[i]-1, y-1, 3, 3, TEXT_COLOR_WHITE);
+            else
+                TalPrint(5, 94, sTalNames[i]);
+            if (i==1 || i==3 || i==5 || i==7 || i==9)
+                TalPrint(45, y-6, sTalNames[i]);
+        }
+        TalPrint(5, 111, COMPOUND_STRING("A Feldbuch     B Zurück"));
+    }
+    else if (sTalPage == 1)
+    {
+        TalPrint(5, 0, COMPOUND_STRING("FELDBUCH"));
+        TalDot(5,16,130,1,TEXT_COLOR_GREEN);
+        TalPrint(5, 22, sTalGuide[TalGoal()]);
+        TalPrint(5, 41, VarGet(VAR_TAL_LETTER)==2 ? COMPOUND_STRING("Brief zugestellt") : VarGet(VAR_TAL_LETTER) ? COMPOUND_STRING("Brief zur Mühle") : COMPOUND_STRING("Post am Quellpfad"));
+        TalPrint(5, 56, VarGet(VAR_TAL_BELL)==2 ? COMPOUND_STRING("Glocke gemeldet") : VarGet(VAR_TAL_BELL) ? COMPOUND_STRING("Zur Werkstatt") : COMPOUND_STRING("Glocke am Windgrat"));
+        TalPrint(5, 71, VarGet(VAR_TAL_BOOK)==2 ? COMPOUND_STRING("Zeichnung abgegeben") : VarGet(VAR_TAL_BOOK) ? COMPOUND_STRING("Zum Wärterhaus") : COMPOUND_STRING("Spuren am Pass"));
+        TalPrint(5, 88, FlagGet(FLAG_BADGE02_GET) ? COMPOUND_STRING("Orden   2 / 2") : FlagGet(FLAG_BADGE01_GET) ? COMPOUND_STRING("Orden   1 / 2") : COMPOUND_STRING("Orden   0 / 2"));
+        TalPrint(5, 111, COMPOUND_STRING("A Bund         B Zurück"));
+    }
+    else
+    {
+        TalPrint(5,0,COMPOUND_STRING("SECHSLÄNDERBUND"));
+        TalDot(5,16,130,1,TEXT_COLOR_BLUE);
+        TalPrint(5, 19, COMPOUND_STRING("Nordterritorien"));
+        TalPrint(5, 33, COMPOUND_STRING("Hochlandkantone"));
+        TalPrint(5, 47, COMPOUND_STRING("Westküstenbund"));
+        TalPrint(5, 61, COMPOUND_STRING("Seebeckenrepublik"));
+        TalPrint(5, 75, COMPOUND_STRING("Ostmarken"));
+        TalPrint(5, 89, COMPOUND_STRING("Südliche Inselunion"));
+        TalPrint(5, 111, COMPOUND_STRING("A Karte        B Zurück"));
+    }
+    PutWindowTilemap(sTalWindow);
+    CopyWindowToVram(sTalWindow, COPYWIN_FULL);
+}
+static bool8 TalAtlasInput(void)
+{
+    if (JOY_NEW(B_BUTTON | START_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        ClearStdWindowAndFrameToTransparent(sTalWindow, TRUE);
+        RemoveWindow(sTalWindow);
+        gMenuCallback = HandleStartMenuInput;
+    }
+    else if (JOY_NEW(A_BUTTON | DPAD_RIGHT | DPAD_LEFT))
+    {
+        sTalPage = (sTalPage + (JOY_NEW(DPAD_LEFT) ? 2 : 1)) % 3;
+        PlaySE(SE_SELECT);
+        DrawTalPage();
+    }
+    return FALSE;
+}
+static bool8 StartMenuTalAtlas(void)
+{
+    sTalWindow = AddWindow(&sTalTemplate);
+    if (sTalWindow == WINDOW_NONE)
+    {
+        gMenuCallback = HandleStartMenuInput;
+        return FALSE;
+    }
+    DrawStdWindowFrame(sTalWindow, FALSE);
+    sTalPage = 0;
+    DrawTalPage();
+    gMenuCallback = TalAtlasInput;
+    return FALSE;
+}
+
+
 static const struct MenuAction sStartMenuItems[] =
 {
+    [MENU_ACTION_TAL]             = {sTalTitle, {.u8_void = StartMenuTalAtlas}},
     [MENU_ACTION_POKEDEX]         = {gText_MenuPokedex, {.u8_void = StartMenuPokedexCallback}},
     [MENU_ACTION_POKEMON]         = {gText_MenuPokemon, {.u8_void = StartMenuPokemonCallback}},
     [MENU_ACTION_BAG]             = {gText_MenuBag,     {.u8_void = StartMenuBagCallback}},
@@ -335,8 +481,7 @@ static void BuildNormalStartMenu(void)
 
     AddStartMenuAction(MENU_ACTION_BAG);
 
-    if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
-        AddStartMenuAction(MENU_ACTION_POKENAV);
+    AddStartMenuAction(MENU_ACTION_TAL);
 
     AddStartMenuAction(MENU_ACTION_PLAYER);
     AddStartMenuAction(MENU_ACTION_SAVE);
@@ -644,7 +789,8 @@ static bool8 HandleStartMenuInput(void)
 
         gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
 
-        if (gMenuCallback != StartMenuSaveCallback
+        if (gMenuCallback != StartMenuTalAtlas
+            && gMenuCallback != StartMenuSaveCallback
             && gMenuCallback != StartMenuExitCallback
             && gMenuCallback != StartMenuDebugCallback
             && gMenuCallback != StartMenuSafariZoneRetireCallback

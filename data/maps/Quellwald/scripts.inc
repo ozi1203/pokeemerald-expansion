@@ -190,10 +190,11 @@ Quellwald_Tasche:
 	end
 
 Quellwald_Text_Leise:
-	.string "Hörst du das Rascheln?\n"
-	.string "Dort links auf der\p"
-	.string "Lichtung wartet der\n"
-	.string "Professor.$"
+	.string "Halt mal kurz still. Die\n"
+	.string "Blätter am oberen Pfad\p"
+	.string "rascheln gegen den Wind.\p"
+	.string "Wacholder wartet links an\n"
+	.string "der Quelle.$"
 
 Quellwald_Text_Wald:
 	.string "QUELLWALD\p"
@@ -217,10 +218,10 @@ Quellwald_Text_Lehm:
 	.string "wieder her.$"
 
 Quellwald_Text_Abschied:
-	.string "Wenn du in Hohenfels bist,\n"
-	.string "frag Mira nach der alten\p"
-	.string "Glocke. Sie weiß, welche\n"
-	.string "ich meine.$"
+	.string "Ich bleibe bei den\n"
+	.string "Kleinen. Schau dir den\p"
+	.string "Pfosten am oberen Waldpfad\n"
+	.string "an, ehe du gehst.$"
 
 Quellwald_Text_Zwei:
 	.string "Nebeneinander? Dann hat es\n"
@@ -354,3 +355,95 @@ Quellwald_Text_Ausruestung:
 	.string "Den Nordweg aus dem Dorf\p"
 	.string "kennst du? Über Mühlsteg\n"
 	.string "geht es nach Hohenfels.$"
+
+Quellwald_Rinde::
+	lockall
+	goto_if_set FLAG_BADGE02_GET, Quellwald_Wieder
+	goto_if_ge VAR_TAL_RELIC, 1, Quellwald_Feder
+	goto_if_unset FLAG_SYS_POKEMON_GET, Quellwald_Spalt
+	playse SE_SHINY
+	msgbox Quellwald_Text_Kreis, MSGBOX_DEFAULT
+	closemessage
+	fadescreen 3
+	setmetatileinrange 17, 7, 21, 7, 38, TRUE
+	setmetatileinrange 17, 8, 18, 8, 39, TRUE
+	setmetatileinrange 20, 8, 21, 8, 39, TRUE
+	special DrawWholeMapView
+	fadescreen 2
+	delay 48
+	msgbox Quellwald_Text_Staub, MSGBOX_DEFAULT
+	closemessage
+	fadescreen 1
+	call Quellwald_ZurueckBild
+	special DrawWholeMapView
+	fadescreen 0
+	setvar VAR_TAL_RELIC, 1
+	msgbox Quellwald_Text_Blatt, MSGBOX_DEFAULT
+	releaseall
+	end
+Quellwald_Feder:
+	msgbox Quellwald_Text_Feucht, MSGBOX_DEFAULT
+	releaseall
+	end
+Quellwald_Spalt:
+	msgbox Quellwald_Text_Holz, MSGBOX_DEFAULT
+	releaseall
+	end
+Quellwald_Wieder:
+	goto_if_ge VAR_TAL_RELIC, 2, Quellwald_Feder
+	msgbox Quellwald_Text_Fluss, MSGBOX_DEFAULT
+	giveitem ITEM_MIRACLE_SEED
+	goto_if_eq VAR_RESULT, FALSE, Quellwald_Nass
+	setvar VAR_TAL_RELIC, 2
+Quellwald_Nass:
+	releaseall
+	end
+
+Quellwald_ZurueckBild::
+	setmetatile 17, 7, 1, 0
+	setmetatile 18, 7, 3, 0
+	setmetatile 19, 7, 3, 0
+	setmetatile 20, 7, 3, 0
+	setmetatile 21, 7, 3, 0
+	setmetatile 17, 8, 5, 0
+	setmetatile 18, 8, 5, 0
+	setmetatile 20, 8, 4, 0
+	setmetatile 21, 8, 5, 0
+	return
+
+Quellwald_Text_Kreis:
+	.string "Ein Blatt trudelt vom\n"
+	.string "Boden zurück an den Ast.\p"
+	.string "Dein Partner legt den Kopf\n"
+	.string "schief. Für einen Moment\p"
+	.string "hörst du den Bach ganz\n"
+	.string "nah.$"
+
+Quellwald_Text_Staub:
+	.string "Die Bäume sind weg. An\n"
+	.string "deinen Schuhen klebt\p"
+	.string "Staub.\p"
+	.string "Eine Stimme flüstert\n"
+	.string "hinter dir.\p"
+	.string "Hier war doch Wasser.$"
+
+Quellwald_Text_Blatt:
+	.string "Ein grünes Blatt steckt in\n"
+	.string "deiner Tasche. Es ist\p"
+	.string "nass.$"
+
+Quellwald_Text_Feucht:
+	.string "Die Kerbe sieht aus wie\n"
+	.string "ein kleines, offenes Auge.$"
+
+Quellwald_Text_Holz:
+	.string "Etwas raschelt in der\n"
+	.string "Rinde. Allein kommst du da\p"
+	.string "wohl nicht weiter.$"
+
+Quellwald_Text_Fluss:
+	.string "Ein Blatt segelt ganz\n"
+	.string "langsam zu Boden. Diesmal\p"
+	.string "bleibt es liegen.\p"
+	.string "In der Rinde steckt ein\n"
+	.string "Samenkorn.$"

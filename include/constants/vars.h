@@ -271,6 +271,8 @@
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
 #define VAR_QUELLGRUND_SURVEY                            0x40F7 // 0 new, 1 met friend, 2 tracking, 3 found tracks, 4 reported
+#define VAR_TAL_PEGEL VAR_UNUSED_0x40DB
+#define VAR_TAL_FLUSS VAR_UNUSED_0x40DC
 #define VAR_TAL_INTRO    0x40F8
 #define VAR_TAL_MILL    0x40F9
 #define VAR_TAL_CHIMES    0x40FA

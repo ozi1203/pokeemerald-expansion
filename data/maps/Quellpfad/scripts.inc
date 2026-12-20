@@ -117,20 +117,20 @@ Quellpfad_Text_UDOAfter:
 
 Quellpfad_Text_Sued:
 	.string "QUELLPFAD\p"
-	.string "Vier Stege bis Mühlsteg.\n"
-	.string "Im hohen Gras leben wilde\p"
-	.string "Pokémon.$"
+	.string "Bleib auf den Bohlen, wenn\n"
+	.string "du trockene Füße willst.\p"
+	.string "Zum Fangen ins hohe Gras!$"
 
 Quellpfad_Text_Abzweig:
-	.string "Am dritten Steg rechts\n"
-	.string "halten. Bei Hochwasser ist\p"
-	.string "der Uferpfad gesperrt.$"
+	.string "MÜHLSTEG nach Norden.\p"
+	.string "Am Westufer blüht gerade\n"
+	.string "der wilde Thymian.$"
 
 Quellpfad_Text_Angler:
-	.string "Die Forellen kenne ich\n"
-	.string "alle. Nur dieser rote\p"
-	.string "Schwimmer gehört keinem\n"
-	.string "von uns.$"
+	.string "Die Strömung hat gedreht.\n"
+	.string "Mein Schwimmer kommt mir\p"
+	.string "entgegen. Das hat er noch\n"
+	.string "nie gemacht.$"
 
 Quellpfad_Text_Bank:
 	.string "Setz dich kurz. Ich\n"
@@ -155,12 +155,68 @@ Quellpfad_Text_Fund:
 	.string "auf e5.$"
 
 Quellpfad_Text_Band:
-	.string "Ein Brief mit einem blauen\n"
-	.string "Band. Auf dem Umschlag\p"
-	.string "steht: An die\n"
-	.string "Müllerfamilie in Mühlsteg.\p"
-	.string "Du steckst ihn ein.$"
+	.string "Ein Brief mit blauem Band.\n"
+	.string "An die Mühle in Mühlsteg.\p"
+	.string "Die untere Ecke ist nass.\n"
+	.string "Du legst ihn zwischen die\p"
+	.string "Seiten deines Feldbuchs.$"
 
 Quellpfad_Text_Leere:
 	.string "Nur ein paar trockene\n"
 	.string "Blätter.$"
+
+Quellpfad_ELLA::
+	trainerbattle_single TRAINER_TAL_ELLA, Quellpfad_Text_ELLAHallo, Quellpfad_Text_ELLASieg
+	msgbox Quellpfad_Text_ELLATipp, MSGBOX_AUTOCLOSE
+	end
+
+Quellpfad_BO::
+	trainerbattle_single TRAINER_TAL_BO, Quellpfad_Text_BOHallo, Quellpfad_Text_BOSieg
+	msgbox Quellpfad_Text_BOTipp, MSGBOX_AUTOCLOSE
+	end
+
+Quellpfad_PIP::
+	trainerbattle_single TRAINER_TAL_PIP, Quellpfad_Text_PIPHallo, Quellpfad_Text_PIPSieg
+	msgbox Quellpfad_Text_PIPTipp, MSGBOX_AUTOCLOSE
+	end
+
+Quellpfad_Text_ELLAHallo:
+	.string "Wenn du verlierst, verrate\n"
+	.string "ich dir trotzdem mein\p"
+	.string "Versteck.$"
+
+Quellpfad_Text_ELLASieg:
+	.string "Du hast es eh schon\n"
+	.string "gefunden, oder?$"
+
+Quellpfad_Text_ELLATipp:
+	.string "Gleich da oben hat jemand\n"
+	.string "ein Schachbrett in den\p"
+	.string "Stein geritzt.$"
+
+Quellpfad_Text_BOHallo:
+	.string "Kommst du wegen der\n"
+	.string "Spuren?$"
+
+Quellpfad_Text_BOSieg:
+	.string "Na, jetzt sind meine auch\n"
+	.string "weg.$"
+
+Quellpfad_Text_BOTipp:
+	.string "Am Bach sind es immer\n"
+	.string "zwei. Eine große und eine\p"
+	.string "kleine.$"
+
+Quellpfad_Text_PIPHallo:
+	.string "Ich übe für die Arena.\n"
+	.string "Stehst du mal kurz für\p"
+	.string "Mira ein?$"
+
+Quellpfad_Text_PIPSieg:
+	.string "Du kannst aufhören, Mira\n"
+	.string "zu sein.$"
+
+Quellpfad_Text_PIPTipp:
+	.string "Einem Pokémon allein würde\n"
+	.string "ich den Aufstieg nicht\p"
+	.string "zumuten.$"

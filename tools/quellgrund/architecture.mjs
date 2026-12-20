@@ -266,7 +266,7 @@ function landmark(arena){
 }
 const homes=[cottage(true),cottage(false)];
 const publicHalls={arena:landmark(true),mill:landmark(false),shop:hall('shop'),care:hall('care'),lab:hall('lab')};
-for(const name of ['Quellgrund','Muehlsteg','Hohenfels']){
+for(const name of ['Quellgrund','Muehlsteg','Hohenfels','Doppelwehr','Eichfurt']){
   const map=world(name);
   for(const [i,d] of json('data/maps/'+name+'/map.json').warp_events.entries()){
     const dest=d.dest_map;
@@ -274,7 +274,7 @@ for(const name of ['Quellgrund','Muehlsteg','Hohenfels']){
       /STATION|ARCHIV/.test(dest)?'lab':/ARENA/.test(dest)?'arena':/MUEHLE/.test(dest)?'mill':'home';
 
     const img=type==='home'?homes[i%2]:publicHalls[type];
-    const pal=({care:12,shop:11,lab:7,arena:11,mill:6})[type]??[6,11,7,6,12,7,11,6][i];
+    const pal=(name==='Eichfurt'&&type==='arena'?7:undefined)??({care:12,shop:11,lab:7,arena:11,mill:6})[type]??[6,11,7,6,12,7,11,6][i];
     const center=Math.floor(img.w/32);
     for(let j=0;j<5;j++)for(let k=0;k<img.w/16;k++){
       const back=flat(base,name==='Hohenfels'?25:1);
