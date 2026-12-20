@@ -40,12 +40,16 @@ jobs:
       - name: Emulator
         id: walk
         run: |
-          cc -O2 tools/quellgrund/walk.c -lmgba -o /tmp/walk
+          python3 -B tools/quellgrund/journey.py > /tmp/route.inc
+          arm-none-eabi-gcc -iquote include -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17 -mthumb -mthumb-interwork -mabi=apcs-gnu -march=armv4t -c tools/quellgrund/layout.c -o /tmp/layout.o
+          arm-none-eabi-objcopy -j .probe -O binary /tmp/layout.o /tmp/layout
+          cc -O2 -I/tmp tools/quellgrund/walk.c -lmgba -o /tmp/walk
           arm-none-eabi-nm pokeemerald.elf > /tmp/valley-symbols
           symbol() { awk -v label="$1" '$3==label {print $1}' /tmp/valley-symbols; }
+          set -o pipefail
           result=0
-          timeout 420 /tmp/walk pokeemerald.gba "$(symbol gSaveBlock1Ptr)" "$(symbol gPartiesCount)" "$(symbol gMain)" > /tmp/trip 2>&1 || result=$?
-          tail -10 /tmp/trip
+          timeout 420 /tmp/walk pokeemerald.gba "$(symbol gSaveBlock1Ptr)" "$(symbol gPartiesCount)" "$(symbol gMain)" "$(symbol gBattleMons)" /tmp/layout 2>&1 | grep -v '^GBA ' > /tmp/trip || result=$?
+          tail -16 /tmp/trip
           echo "result=$(tail -2 /tmp/trip | tr '\n' ' ' | cut -c1-180)" >> "$GITHUB_OUTPUT"
           exit "$result"
   report:

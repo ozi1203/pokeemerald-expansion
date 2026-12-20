@@ -264,6 +264,25 @@ function landmark(arena){
   }
   return s;
 }
+// The central brass hub and crossed paddles identify the lock keeper.
+const lockHouse=hall('lab');
+{
+  const s=lockHouse;
+  s.round(39,0,34,32,7,1);s.round(41,1,30,29,6,8);s.round(42,2,28,26,6,5);
+  s.oval(56,15,12,12,1);s.oval(56,15,11,11,4);s.oval(56,15,9,9,5);
+  for(const [x,y] of [[10,0],[0,10],[7,7],[7,-7]]){
+    s.line(56-x,15-y,56+x,15+y,10);
+    for(const k of [-1,1])s.round(54+x*k,13+y*k,5,5,1,4);
+  }
+  s.oval(56,15,4,4,1);s.oval(56,15,3,3,10);s.dot(55,14,11);
+  for(const x of [6,33,73,100]){
+    s.panel(x,40,6,35,5);s.box(x+1,41,2,30,8);
+    for(const y of [41,68])s.panel(x-1,y,8,6,7);
+  }
+  for(const x of [8,76])for(let i=0;i<5;i++){
+    s.box(x+i*6,22-i%2*2,6,2,8);s.box(x+i*6,26-i%2*2,6,1,11);
+  }
+}
 const homes=[cottage(true),cottage(false)];
 const publicHalls={arena:landmark(true),mill:landmark(false),shop:hall('shop'),care:hall('care'),lab:hall('lab')};
 for(const name of ['Quellgrund','Muehlsteg','Hohenfels','Doppelwehr','Eichfurt']){
@@ -273,7 +292,7 @@ for(const name of ['Quellgrund','Muehlsteg','Hohenfels','Doppelwehr','Eichfurt']
     const type=/HEILHAUS|MUEHLSTEG_HAUS/.test(dest)?'care':/MARKT|LADEN/.test(dest)?'shop':
       /STATION|ARCHIV/.test(dest)?'lab':/ARENA/.test(dest)?'arena':/MUEHLE/.test(dest)?'mill':'home';
 
-    const img=type==='home'?homes[i%2]:publicHalls[type];
+    const img=name==='Eichfurt'&&type==='arena'?lockHouse:type==='home'?homes[i%2]:publicHalls[type];
     const pal=(name==='Eichfurt'&&type==='arena'?7:undefined)??({care:12,shop:11,lab:7,arena:11,mill:6})[type]??[6,11,7,6,12,7,11,6][i];
     const center=Math.floor(img.w/32);
     for(let j=0;j<5;j++)for(let k=0;k<img.w/16;k++){
@@ -283,6 +302,21 @@ for(const name of ['Quellgrund','Muehlsteg','Hohenfels','Doppelwehr','Eichfurt']
     }
   }
   map.save();
+}
+// Closed controls stand out against wood and earth. Open controls become lamps.
+const wheel=new Sheet();
+wheel.oval(8,13,7,2,2);
+wheel.panel(3,9,10,6,5);wheel.box(4,12,8,1,13);
+wheel.oval(8,6,7,6,1);wheel.oval(8,6,6,5,7);wheel.oval(8,6,4,3,2);
+wheel.box(2,5,13,2,7);wheel.box(7,1,2,10,7);wheel.box(5,1,6,1,8);
+wheel.oval(8,6,2,2,4);wheel.box(7,5,2,1,11);
+for(const [name,ground,sites] of [
+  ['Eichfurt_Arena',44,[[6,18],[6,11],[13,10]]],
+  ['Doppelwehr',1,[[12,21],[14,12]]]
+]){
+  const m=world(name);
+  for(const [x,y] of sites)m.set(x,y,out.block(flat(base,ground),out.cell(wheel,0,0,12)));
+  m.save();
 }
 out.save();
 

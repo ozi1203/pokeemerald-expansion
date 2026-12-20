@@ -64,6 +64,7 @@ Doppelwehr_Tor:
 	closemessage
 	playse SE_M_WATERFALL
 	setflag FLAG_UNUSED_0x26C
+	removeobject 1
 	setvar VAR_TAL_JOURNAL, 3
 	call Doppelwehr_Bruecke
 	special DrawWholeMapView
