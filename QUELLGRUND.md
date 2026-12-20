@@ -1,43 +1,60 @@
-# Quellgrund – Gebäudeentwurf auf Basis von V4
+# Quellgrund V5 · Was der Bach behält
 
-**Testfassung von Kapitel 1.** Ein neues Spiel beginnt im Obergeschoss des Elternhauses. Der Weg führt über den Quellwald und zwei Routen bis zur ersten Arena in Hohenfels. Nach dem Kapitelabschluss kannst du das Tal weiter erkunden.
+**Kapitel 1 endet mit dem zweiten Orden.** In Quellgrund klopft es früh an dein Fenster. Dein Freund hat am Bach etwas entdeckt. Du wolltest eigentlich nach Hohenfels, zur ersten Arena.
 
-[Gebäude und Innenräume im Vergleich zu V4](docs/quellgrund/Gebaeudevergleich.png)
+## Im bisherigen Codespace bauen
 
-[Vorschau der Dorfkarte ohne Figuren](docs/quellgrund/Quellgrund.png)
-
-## Im bisherigen Codespace
-
-Im Hauptordner des bisherigen Projekts einmal ausführen. Git legt eine getrennte Arbeitskopie an. Deine alten Dateien bleiben erhalten.
+Öffne das Terminal im Hauptordner deines Projekts. Dieser Befehl holt nur den Entwicklungszweig und baut ihn in einer eigenen Arbeitskopie. Dein bisheriger Zweig und deine Änderungen bleiben erhalten.
 
 ```bash
-git fetch origin quellgrund/entwurf-gebaeude && git worktree add --detach Quellgrund-Atelier FETCH_HEAD && make -C Quellgrund-Atelier -j2
+git fetch --no-tags origin quellgrund/v0.5 && git worktree add --detach Quellgrund-V5 FETCH_HEAD && make -C Quellgrund-V5 -j2
 ```
 
-Danach im Dateibaum **Quellgrund-Atelier/pokeemerald.gba** herunterladen. Falls der Build unterbrochen wurde, genügt im selben Hauptordner `make -C Quellgrund-Atelier -j2`.
+Danach findest du **Quellgrund-V5/pokeemerald.gba** im Dateibaum. Rechtsklick und herunterladen. Ein abgebrochener Build lässt sich mit `make -C Quellgrund-V5 -j2` fortsetzen. Falls es den Ordner bereits gibt, wähle für eine separate Kopie an beiden Stellen einen neuen Namen.
 
-## Auf dem iPhone
+### Falls der ARM-Compiler fehlt
 
-1. Den bisherigen Spielstand in Delta exportieren und sicher aufbewahren.
-2. Die neue Datei vor dem Import in `Quellgrund-Atelier.gba` umbenennen.
-3. **Neues Spiel** wählen. Karten, Startposition und Fortschritt haben sich geändert. Alte Spielstände und Schnellspeicherstände bitte für die alte Fassung behalten.
+Im bisherigen Ubuntu-Codespace mit der Meldung `arm-none-eabi-gcc: command not found` kannst du die Werkzeuge im Codespace installieren. Auf dem Arbeitslaptop selbst brauchst du dafür keine Installation.
 
-## Was beim Spielen besonders hilft
+```bash
+sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3
+```
 
-- Nach der ersten Szene die Treppe und die Haustür in beiden Richtungen ausprobieren.
-- Bei der Partnerwahl mehrere Kandidaten anschauen. B verlässt die Übersicht. Nach der Vorschau kannst du neu wählen. Die Bestätigung legt deinen Partner fest.
-- Nach der Wahl über das Spielmenü speichern und neu laden. Funktionieren Team, Tasche und Nordweg?
-- Unterwegs die beiden Heilhäuser, das Wechseln des Teams und die Märkte ausprobieren. Bei einer Niederlage solltest du am letzten besuchten Heilort ankommen.
-- In der Arena die Personen ansprechen. Nach dem ersten Orden speichern und neu laden. Der Orden soll erhalten bleiben und nur einmal vergeben werden.
+Hat Git den Ordner bereits angelegt, genügt danach `make -C Quellgrund-V5 -j2`.
 
-Bei einem Fehler helfen ein Screenshot, der Ort und die letzte Eingabe. Ein älterer Spielstand direkt vor der Stelle ist besonders nützlich.
+## In Delta beginnen
 
-## Technischer Stand
+1. Sichere deinen bisherigen Spielstand separat.
+2. Benenne die heruntergeladene Datei in `Quellgrund-V5.gba` um und importiere sie als eigenes Spiel.
+3. Wähle **Neues Spiel**. Die Karten und der Fortschritt haben sich geändert. Alte Spielstände und Schnellspeicherstände gehören zur jeweiligen alten Version.
+4. Über **Start → Sichern** speicherst du regulär. Nutze das besonders vor den Arenen.
 
-Die neuen Außen- und Innenkarten teilen sich einen eigenen Satz GBA-Grafiken in `data/tilesets/quellgrund`. Figuren, Kampfansicht, Musik und viele Systemtexte stammen weiterhin aus dem Basisspiel. Teile der Benutzeroberfläche sind englisch. Dialoge und Schwierigkeitsgrad sind vorläufig.
+## Ohne Spoiler
 
-`python3 tools/quellgrund/check.py` prüft die Kartenverbindungen, Rückwege, Zugänglichkeit von Personen und Schildern sowie zentrale Bedingungen für Partnerwahl und Arena. Die Wegsuche berücksichtigt feste Hindernisse und Ausgangspositionen der Figuren.
+- Du kannst dir alle neun Partner ansehen. Erst die Bestätigung legt dich fest.
+- **Start → Karte** zeigt die Stationen des Tals und deinen Standort. Mit A oder rechts blätterst du zum Feldbuch und zur Übersicht der sechs Staaten. Links blättert zurück. B schließt die Karte.
+- Im Feldbuch stehen das nächste Ziel und die offenen Spuren. Die sechs Staaten bilden den Rahmen der Reise. Spielbar ist bisher das Tal in den Hochlandkantonen.
+- Auf den vier Überlandrouten liegen fünf Trainer direkt im Weg. Abzweigungen führen zu weiteren Kämpfen, Fundstücken, kleinen Geschichten und anderen Begegnungen.
+- Besuche unterwegs die Heilhäuser. Dort kannst du dein Team versorgen und einen Rückkehrpunkt setzen.
+- Nach dem zweiten Orden kannst du weiterspielen. Ein paar alte Bekannte haben dann etwas Neues zu erzählen.
 
-Für die Grafikbearbeitung werden Python 3 und Node.js benötigt. Der Befehl `python3 tools/quellgrund/tiles.py` startet auch `architecture.mjs` und erzeugt die Kacheln und Paletten des Tals aus den Zeichenfunktionen neu. Die Karten verwenden numerische Metatile-IDs. Bei Änderungen deshalb bestehende IDs erhalten oder die entsprechenden Karten anpassen. Die Skriptsimulation spielt die neun Auswahlen mit Abbruch und 108 Varianten der Arenaprüfung durch. Kampfergebnisse sind dabei vorgegeben.
+## Entwicklungsstand
 
-Der GitHub-Workflow kompiliert das Spiel. Der mGBA-Test in `tools/quellgrund/walk.c` bedient den Emulator über die Tasten und liest die Position sowie die Teamgröße aus. Er prüft den Weg vom Spielstart über die Partnerwahl bis in die Arena. Dabei umgeht er Trainer und hohes Gras. Ein vollständiger Spieltest bis zum Orden ist separat nötig. Der Workflow veröffentlicht keine Spieldatei.
+Die Fassung enthält 34 Karten, 27 Trainerkämpfe einschließlich beider Leiterinnen und 71 Übergangsfelder an Türen, Ausgängen und Treppen. Die alten Karten der Spielbasis sind weiterhin im ROM. Die örtliche Karte im Menü zeigt den Verlauf des Tals schematisch. Es gibt noch keinen frei beweglichen Weltatlas.
+
+Dialoge, Feldbuch, Speichern und häufige Kampfausgaben sind deutsch. Bei Systemmeldungen, Gegenständen, Fähigkeiten und im Kampf ist die Übersetzung unvollständig. Figuren, Trainerporträts, Musik und Teile der Oberfläche verwenden weiterhin das Material des Projekts. Das Balancing braucht Durchläufe mit unterschiedlichen Teams.
+
+### Tests
+
+- `python3 tools/quellgrund/check.py` prüft die Kartenverbindungen, Rückwege, Zugänglichkeit von Personen und Schildern, Pflichtkämpfe, Sperren, beide Auszeichnungen sowie Fehlversuche und erneutes Ansprechen. Die Skriptsimulation setzt Kampfergebnisse voraus.
+- Der [GitHub-Testlauf](https://github.com/ozi1203/pokeemerald-expansion/actions/workflows/quellgrund.yml?query=branch%3Aquellgrund%2Fv0.5) baut die GBA-Datei und misst die ROM-Belegung vor dem Auffüllen. Der Workflow veröffentlicht keine Spieldatei.
+- Der Wegtest in mGBA verwendet Tasteneingaben. `journey.py` leitet die Strecke aus den Karten ab. `walk.c` prüft die gesetzten Fortschrittswerte und hilft dem ersten Teammitglied während der Kämpfe im Speicher des Emulators. Die Hilfe gehört ausschließlich zum Test. Sie ist im Spiel nicht enthalten. Ein grüner Lauf belegt keine bestimmte Schwierigkeit oder Spielzeit.
+- Für die Grafiken startet `python3 tools/quellgrund/tiles.py` zusätzlich Node.js mit `architecture.mjs`. Dadurch entstehen die Kacheln und Paletten des Tals neu. Die Karten referenzieren numerische Kachel-IDs.
+
+<details>
+<summary>Arenen und Vorschau mit Spoilern</summary>
+
+[Leiterinnen, Geschichte, Teams, Rätsellösungen und Kapitelende](docs/quellgrund/Arenen.md)  
+[Stadtkarte ohne Figuren](docs/quellgrund/Eichfurt.png) · [Arena ohne Figuren](docs/quellgrund/Schleuse.png)
+
+</details>
