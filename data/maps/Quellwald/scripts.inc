@@ -366,19 +366,19 @@ Quellwald_Rinde::
 	playse SE_SHINY
 	msgbox Quellwald_Text_Kreis, MSGBOX_DEFAULT
 	closemessage
-	fadescreen 3
+	fadescreenswapbuffers FADE_TO_WHITE
 	setmetatileinrange 17, 7, 21, 7, 38, TRUE
 	setmetatileinrange 17, 8, 18, 8, 39, TRUE
 	setmetatileinrange 20, 8, 21, 8, 39, TRUE
 	special DrawWholeMapView
-	fadescreen 2
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 48
 	msgbox Quellwald_Text_Staub, MSGBOX_DEFAULT
 	closemessage
-	fadescreen 1
+	fadescreenswapbuffers FADE_TO_BLACK
 	call Quellwald_ZurueckBild
 	special DrawWholeMapView
-	fadescreen 0
+	fadescreenswapbuffers FADE_FROM_BLACK
 	setvar VAR_TAL_RELIC, 1
 	msgbox Quellwald_Text_Blatt, MSGBOX_DEFAULT
 	releaseall

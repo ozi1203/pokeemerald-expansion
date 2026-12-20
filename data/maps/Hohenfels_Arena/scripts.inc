@@ -93,9 +93,9 @@ Hohenfels_Arena_Sieg::
 	waitfanfare
 	msgbox Hohenfels_Arena_Text_Praegung, MSGBOX_DEFAULT
 	closemessage
-	fadescreen 1
+	fadescreenswapbuffers FADE_TO_BLACK
 	delay 32
-	fadescreen 0
+	fadescreenswapbuffers FADE_FROM_BLACK
 	playse SE_NOTE_C
 	delay 20
 	playse SE_NOTE_G

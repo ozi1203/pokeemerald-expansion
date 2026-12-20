@@ -124,13 +124,13 @@ Eichfurt_Arena_Wache:
 	msgbox Eichfurt_Arena_Text_Stern, MSGBOX_DEFAULT
 Eichfurt_Arena_Koda:
 	closemessage
-	fadescreen 1
+	fadescreenswapbuffers FADE_TO_BLACK
 	delay 36
 	playse SE_NOTE_G
 	delay 18
 	playse SE_NOTE_E
 	delay 24
-	fadescreen 0
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox Eichfurt_Arena_Text_Fenster, MSGBOX_DEFAULT
 	goto_if_eq VAR_TAL_RELIC, 0, Eichfurt_Arena_Feld
 	msgbox Eichfurt_Arena_Text_Rinde, MSGBOX_DEFAULT

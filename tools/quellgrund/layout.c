@@ -10,4 +10,5 @@ const unsigned layout[] __attribute__((section(".probe"))) = {
     FIELD(BattlePokemon, attack), FIELD(BattlePokemon, spDefense),
     FIELD(BattlePokemon, moves), FIELD(BattlePokemon, pp), MOVE_AERIAL_ACE,
     FIELD(BattlePokemon, level), FIELD(BattlePokemon, hp), FIELD(BattlePokemon, maxHP),
+    FIELD(Pokemon, hp), FIELD(Pokemon, maxHP),
 };

@@ -1,5 +1,5 @@
 // mGBA chapter regression. Travel, decisions, saving and reloading use buttons.
-// During trainer battles ONLY, the harness assists the lead battler in RAM.
+// Battle assistance and 1 HP of test damage are confined to the emulator.
 // Position reads use SaveBlock1.pos and .location from include/global.h.
 #include <mgba/core/core.h>
 #include <stdio.h>
@@ -10,10 +10,10 @@ enum { CONFIRM = 1, START_KEY = 8, EAST = 16, WEST = 32, NORTH = 64, SOUTH = 128
 static struct mCore *gba;
 static unsigned savePtr, parties, mainState, frame;
 static int x, y, mapId;
-static unsigned battlers;
+static unsigned battlers, playerTeam, originalColors;
 static struct {
     unsigned flags, vars, trainer, badge1, badge2, journal, level;
-    unsigned attack, spDefense, moves, pp, testMove, levelOffset, hp, maxHP;
+    unsigned attack, spDefense, moves, pp, testMove, levelOffset, hp, maxHP, partyHp, partyMax;
 } layout;
 
 static void tick(unsigned buttons)
@@ -100,6 +100,52 @@ static void expect(int condition, const char *event)
     }
 }
 
+// Damage only the lead's current HP in the emulator before each interaction.
+// Require the real script to restore it, then measure the map palette in GBA
+// palette RAM. Check the original colors as well as final hardware brightness.
+static void healTest(const char *location, int count)
+{
+    enum { COLORS = 13 * 16 };
+    unsigned before[COLORS], reference = 0, minimum = ~0u;
+    unsigned hp = playerTeam + layout.partyHp;
+    unsigned max = gba->busRead16(gba,playerTeam+layout.partyMax);
+    press(0,100);
+    expect(max>1 && max<1000,"Party HP");
+    for (int n=0; n<=count; ++n) {
+        if (n) {
+            gba->busWrite16(gba,hp,max-1);
+            talk();
+            if (gba->busRead16(gba,hp)!=max) {
+                fprintf(stderr,"No heal %s #%d at %d,%d\n",location,n,x,y);
+                exit(1);
+            }
+        }
+        unsigned light=0;
+        for (int i=0; i<COLORS; i++) {
+            unsigned c = gba->busRead16(gba,0x05000000u+2*i);
+            light += (c&31)+((c>>5)&31)+((c>>10)&31);
+            unsigned source = gba->busRead16(gba,originalColors+2*i);
+            if (!n) before[i]=source;
+            else if (before[i]!=source) {
+                fprintf(stderr,"Palette changed %s #%d index %d (%04x->%04x)\n",
+                        location,n,i,before[i],source);
+                exit(1);
+            }
+        }
+        if (!n) reference=light;
+        if (light<minimum) minimum=light;
+        unsigned blend = gba->busRead16(gba,0x04000050u);
+        unsigned darkness = gba->busRead16(gba,0x04000054u)&31;
+        // Tolerate a small real-time change of daylight during a long test.
+        if (!light || light*100<reference*96 || ((blend&0xc0)==0xc0 && darkness)) {
+            fprintf(stderr,"Dim %s #%d (%u->%u), fade %u\n",location,n,reference,light,darkness);
+            exit(1);
+        }
+    }
+    printf("Healed %s x%d base unchanged, light %u minimum %u\n",location,count,reference,minimum);
+    fflush(stdout);
+}
+
 static void checkpoint(unsigned stage)
 {
     expect(var(layout.journal) == stage && flag(layout.badge1) &&
@@ -152,7 +198,10 @@ static void bridge(void)
 
 int main(int argc, char **argv)
 {
-    if (argc != 7) return 2;
+    if (argc != 9) return 2;
+    playerTeam = strtoul(argv[7],NULL,16);
+    originalColors = strtoul(argv[8],NULL,16);
+    if (!playerTeam || !originalColors) return 2;
     FILE *probe = fopen(argv[6],"rb");
     if (!probe || fread(&layout,sizeof(layout),1,probe)!=1) return 2;
     fclose(probe);
@@ -196,9 +245,7 @@ int main(int argc, char **argv)
     for (int i = 0; i < 850; ++i) tick(i % 12 < 5 ? 2 : 0);
     for (int i = 0; i < 120; ++i) tick(0);
     bridge();
-    walk(EAST, MAP_QUELLGRUND, 25, 17);
-    walk(NORTH, MAP_QUELLPFAD, 25, 37);
-    status("Reached the new route with partner");
+    status("Back from the forest with partner");
     #include "route.inc"
     status("Both badges, back outside");
     const unsigned overworld = gba->busRead32(gba,mainState+4);

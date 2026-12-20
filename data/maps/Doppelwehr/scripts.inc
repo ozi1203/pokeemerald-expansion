@@ -56,9 +56,9 @@ Doppelwehr_Wahl:
 Doppelwehr_Nacht:
 	setvar VAR_TAL_FLUSS, 2
 	closemessage
-	fadescreen 1
+	fadescreenswapbuffers FADE_TO_BLACK
 	delay 45
-	fadescreen 0
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox Doppelwehr_Text_Wache2, MSGBOX_DEFAULT
 Doppelwehr_Tor:
 	closemessage

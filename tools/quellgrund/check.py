@@ -326,6 +326,13 @@ def main():
     check_world(maps, layouts)
     check_story(scripts)
     check_progression(scripts)
+    # A same-map palette fade copies the current time tint back into the base
+    # palette, darkening future draws. Hardware fades leave those colors alone.
+    require(not re.search(r"^\s*fadescreen(?:speed)?\s",scripts,re.M), "Unsafe same-map fade")
+    pairs = re.findall(r"fadescreenswapbuffers FADE_(TO|FROM)_(BLACK|WHITE)", scripts)
+    require(len(pairs) % 2 == 0 and all(direction == "TO" and pairs[i+1] == ("FROM", color)
+            for i,(direction,color) in enumerate(pairs) if i % 2 == 0), "Unpaired fade")
+    require(scripts.count("playfanfare MUS_HEAL") == 9, "Missing healer")
     counts = [sum(len(m[k]) for m in maps.values()) for k in ("object_events", "warp_events")]
     print(f"OK: {len(maps)} maps, {counts[0]} objects, {counts[1]} warps, 9 partners and two badges")
 

@@ -6,11 +6,11 @@ Doppelwehr_Station_Hilfe::
 	faceplayer
 	msgbox Doppelwehr_Station_Text_Bank, MSGBOX_DEFAULT
 	closemessage
-	fadescreen 1
+	fadescreenswapbuffers FADE_TO_BLACK
 	special HealPlayerParty
 	playfanfare MUS_HEAL
 	waitfanfare
-	fadescreen 0
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox Doppelwehr_Station_Text_Los, MSGBOX_DEFAULT
 	release
 	end
