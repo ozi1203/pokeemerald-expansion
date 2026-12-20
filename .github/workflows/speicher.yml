@@ -1,109 +1,19 @@
-name: Speichercheck
+name: Hoenn size experiments
 on:
   push:
     branches: ['quellgrund/speichercheck']
+    paths: ['.github/workflows/speicher.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  V3:
+  compare:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    outputs:
-      stats: ${{ steps.measure.outputs.stats }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: 1c02373ce1b599354fac34a1bd127d2b255bcc2e
-          persist-credentials: false
-      - name: Toolchain
-        run: |
-          sudo apt-get -qq update > /tmp/apt.log 2>&1 || { tail /tmp/apt.log; exit 1; }
-          sudo apt-get -qq install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev >> /tmp/apt.log 2>&1 || { tail /tmp/apt.log; exit 1; }
-      - name: Build and read the linked image in bytes
-        id: measure
-        run: |
-          arm-none-eabi-gcc --version | head -1
-          make -j4 -O all > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
-          grep -E '^ *[EI]?W?RAM:|^ *ROM:' /tmp/build.log || true
-          arm-none-eabi-nm -S pokeemerald.elf > /tmp/labels
-          arm-none-eabi-size -A pokeemerald.elf | head -16
-          arm-none-eabi-objcopy -O binary pokeemerald.elf /tmp/unpadded.bin
-          python3 - <<'PY'
-          from pathlib import Path
-          import os, subprocess
-          symbols = {a[-1]: a for row in Path('/tmp/labels').read_text().splitlines() if (a:=row.split())}
-          rom = int(symbols['__rom_end'][0],16) - 0x08000000
-          raw = Path('/tmp/unpadded.bin').stat().st_size
-          padded = Path('pokeemerald.gba').stat().st_size
-          sizes = subprocess.check_output(['arm-none-eabi-size','-A','pokeemerald.elf'],text=True)
-          def ram(name):
-              return sum(int(a[1]) for row in sizes.splitlines() if (a:=row.split()) and a[0].startswith('.'+name))
-          def length(name, offset):
-              a=symbols.get(name,[])
-              return int(a[1],16)-offset if len(a)==4 else -1
-          stats = f'ROM {rom} free {33554432-rom} raw {raw} padded {padded} EWRAM {ram("ewram")} IWRAM {ram("iwram")} SB123 {length("gSaveblock1",128)} {length("gSaveblock2",128)} {length("gSaveblock3",0)} PC {length("gPokemonStorage",128)}'
-          print(stats)
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('stats='+stats,file=f)
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print('### V3 in bytes\n\n'+stats,file=f)
-          PY
-  reportV3:
-    needs: V3
-    runs-on: ubuntu-latest
-    name: "V3 · ${{ needs.V3.outputs.stats }}"
-    steps:
-      - run: echo 'Measurement recorded'
-  V4:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    outputs:
-      stats: ${{ steps.measure.outputs.stats }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: cf973aaff0687edc0ce594a99a7e7814e48e7349
-          persist-credentials: false
-      - name: Toolchain
-        run: |
-          sudo apt-get -qq update > /tmp/apt.log 2>&1 || { tail /tmp/apt.log; exit 1; }
-          sudo apt-get -qq install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev >> /tmp/apt.log 2>&1 || { tail /tmp/apt.log; exit 1; }
-      - name: Build and read the linked image in bytes
-        id: measure
-        run: |
-          arm-none-eabi-gcc --version | head -1
-          make -j4 -O all > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
-          grep -E '^ *[EI]?W?RAM:|^ *ROM:' /tmp/build.log || true
-          arm-none-eabi-nm -S pokeemerald.elf > /tmp/labels
-          arm-none-eabi-size -A pokeemerald.elf | head -16
-          arm-none-eabi-objcopy -O binary pokeemerald.elf /tmp/unpadded.bin
-          python3 - <<'PY'
-          from pathlib import Path
-          import os, subprocess
-          symbols = {a[-1]: a for row in Path('/tmp/labels').read_text().splitlines() if (a:=row.split())}
-          rom = int(symbols['__rom_end'][0],16) - 0x08000000
-          raw = Path('/tmp/unpadded.bin').stat().st_size
-          padded = Path('pokeemerald.gba').stat().st_size
-          sizes = subprocess.check_output(['arm-none-eabi-size','-A','pokeemerald.elf'],text=True)
-          def ram(name):
-              return sum(int(a[1]) for row in sizes.splitlines() if (a:=row.split()) and a[0].startswith('.'+name))
-          def length(name, offset):
-              a=symbols.get(name,[])
-              return int(a[1],16)-offset if len(a)==4 else -1
-          stats = f'ROM {rom} free {33554432-rom} raw {raw} padded {padded} EWRAM {ram("ewram")} IWRAM {ram("iwram")} SB123 {length("gSaveblock1",128)} {length("gSaveblock2",128)} {length("gSaveblock3",0)} PC {length("gPokemonStorage",128)}'
-          print(stats)
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('stats='+stats,file=f)
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print('### V4 in bytes\n\n'+stats,file=f)
-          PY
-  reportV4:
-    needs: V4
-    runs-on: ubuntu-latest
-    name: "V4 · ${{ needs.V4.outputs.stats }}"
-    steps:
-      - run: echo 'Measurement recorded'
-  Atelier:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    outputs:
-      stats: ${{ steps.measure.outputs.stats }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [standard, sections]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -113,36 +23,113 @@ jobs:
         run: |
           sudo apt-get -qq update > /tmp/apt.log 2>&1 || { tail /tmp/apt.log; exit 1; }
           sudo apt-get -qq install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev >> /tmp/apt.log 2>&1 || { tail /tmp/apt.log; exit 1; }
-      - name: Build and read the linked image in bytes
-        id: measure
+      - name: Prepare temporary measurement script
         run: |
-          arm-none-eabi-gcc --version | head -1
-          make -j4 -O all > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
-          grep -E '^ *[EI]?W?RAM:|^ *ROM:' /tmp/build.log || true
-          arm-none-eabi-nm -S pokeemerald.elf > /tmp/labels
-          arm-none-eabi-size -A pokeemerald.elf | head -16
-          arm-none-eabi-objcopy -O binary pokeemerald.elf /tmp/unpadded.bin
-          python3 - <<'PY'
-          from pathlib import Path
-          import os, subprocess
-          symbols = {a[-1]: a for row in Path('/tmp/labels').read_text().splitlines() if (a:=row.split())}
-          rom = int(symbols['__rom_end'][0],16) - 0x08000000
-          raw = Path('/tmp/unpadded.bin').stat().st_size
-          padded = Path('pokeemerald.gba').stat().st_size
-          sizes = subprocess.check_output(['arm-none-eabi-size','-A','pokeemerald.elf'],text=True)
-          def ram(name):
-              return sum(int(a[1]) for row in sizes.splitlines() if (a:=row.split()) and a[0].startswith('.'+name))
-          def length(name, offset):
-              a=symbols.get(name,[])
-              return int(a[1],16)-offset if len(a)==4 else -1
-          stats = f'ROM {rom} free {33554432-rom} raw {raw} padded {padded} EWRAM {ram("ewram")} IWRAM {ram("iwram")} SB123 {length("gSaveblock1",128)} {length("gSaveblock2",128)} {length("gSaveblock3",0)} PC {length("gPokemonStorage",128)}'
-          print(stats)
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('stats='+stats,file=f)
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print('### Atelier in bytes\n\n'+stats,file=f)
+          cat > /tmp/probe.py <<'PY'
+          from pathlib import Path as P
+          import sys, subprocess, re, json, os, collections
+          mode=sys.argv[1]
+          def read(path):
+              return P(path).read_text()
+          def change(path,fn):
+              old=read(path)
+              new=fn(old)
+              assert old!=new, path
+              P(path).write_text(new)
+          def out(s):
+              print(s)
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(s+'\n',file=f)
+          layoutfile='data/layouts/layouts.inc'
+          grpfile='data/maps/groups.inc'
+          own=('Quellgrund','Quellwald','Quellpfad','Muehlsteg','Windgrat','Hohenfels')
+          layouts=json.loads(read('data/layouts/layouts.json'))['layouts']
+          keep={a['name'].removesuffix('_Layout') for a in layouts if a['name'].startswith(own)}
+          assert len(keep)==25
+          if mode=='maps':
+              # Preserve the numeric slots. Old destinations alias the same room in this disposable test.
+              groups=set(re.findall(r'^\s*\.4byte\s+(\w+)\s*$',read(grpfile).split('gMapGroups::')[0],re.M))
+              assert keep<=groups and len(groups)>400
+              old=groups-keep-{'NULL'}
+              def swap(path,items,name):
+                  change(path,lambda s:re.sub(r'(\.4byte[ \t]+)(\w+)',lambda m:m[1]+name if m[2] in items else m[0],s))
+              out(f'Old destinations redirected: {len(old)}, project maps kept: {len(keep)}')
+              swap(grpfile,old,'Quellgrund_Home')
+              names=set(re.findall(r'^(\w+_Layout)_Border::',read(layoutfile),re.M))
+              assert len(names)>400
+              extra=names-{k+'_Layout' for k in keep}
+              swap('data/layouts/layouts_table.inc',extra,'Quellgrund_Home_Layout')
+              out(f'Old layouts redirected: {len(extra)}')
+              for yes in (True,False):
+                  rows=[a for a in layouts if a['name'] in (extra if yes else names-extra)]
+                  out(f'Old={yes} count={len(rows)} ground={sum(P(a["blockdata_filepath"]).stat().st_size for a in rows)} border={sum(P(a["border_filepath"]).stat().st_size for a in rows)}')
+              change(layoutfile,lambda s:re.sub(r'^(\w+_Layout)_Border::',lambda m:'\t.section .rodata.testlayout.'+m[1]+', "a", %progbits\n'+m[0],s,flags=re.M)+'\n\t.section .rodata\n')
+              for part in ('headers','events','connections'):
+                  change('data/maps/'+part+'.inc',lambda s:re.sub(r'^[ \t]*\.include "data/maps/(\w+)/[^"]+"',lambda m:'\t.pushsection .rodata.test'+part+'.'+m[1]+', "a", %progbits\n\t.align 2\n'+m[0]+'\n\t.popsection',s,flags=re.M))
+              for f in ('maps','map_events'): P('data/'+f+'.s').touch()
+          elif mode=='scripts':
+              change('ld_script_modern.ld',lambda s:s.replace('data/*.o(script_data);','data/*.o(script_data script_data.*);'))
+              change('data/event_scripts.s',lambda s:re.sub(r'^[ \t]*\.include "data/maps/(\w+)/scripts.inc"',lambda m:'\t.pushsection script_data.test.'+m[1]+', "aw", %progbits\n'+m[0]+'\n\t.popsection' if m[1] not in keep else m[0],s,flags=re.M))
+          elif mode=='tiles':
+              with open('Makefile','a') as f:
+                  print('\n$(C_BUILDDIR)/tilesets.o $(C_BUILDDIR)/tileset_anims.o: override CFLAGS += -ffunction-sections -fdata-sections',file=f)
+              for f in ('tilesets','tileset_anims'):
+                  if P('src/'+f+'.c').exists(): P('src/'+f+'.c').touch()
+          else:
+              def cmd(*args):return subprocess.check_output(['arm-none-eabi-'+args[0],*args[1:]],text=True)
+              elf='pokeemerald.elf'
+              cmd('objcopy','-O','binary',elf,'/tmp/bytes')
+              n=P('/tmp/bytes').stat().st_size
+              nm=cmd('nm','-S',elf)
+              P('/tmp/labels').write_text(nm)
+              sym={a[-1]:int(a[0],16) for line in nm.splitlines() if len(a:=line.split())>=3 and a[-2]!='U'}
+              assert sym['__rom_end']-0x8000000==n
+              assert all(k in sym and k+'_Layout' in sym for k in keep)
+              before=P('/tmp/last')
+              delta=int(before.read_text())-n if before.exists() else 0
+              before.write_text(str(n))
+              out(f'**{mode}** ROM {n}, saved this stage {delta}, free {33554432-n} bytes ({(33554432-n)/1048576:.4f} MiB), gap to 8 MiB free {n-25165824}')
+              print('Layout symbols',sum(k.endswith('_Layout_Blockdata') for k in sym),'tilesets',sum(k.startswith('gTileset_') for k in sym),'map scripts',sum(k.endswith('_MapScripts') for k in sym))
+              print(cmd('size','-A',elf)[:600])
+              linked=read('pokeemerald.map').split('Linker script and memory map')[-1]
+              totals=collections.Counter()
+              for a,b,path in re.findall(r'^\s*(0x[\da-f]+)\s+(0x[\da-f]+)\s+(\S+\.o)\s*$',linked,re.M):
+                  if 0x8000000<=int(a,16)<0xa000000:totals[path]+=int(b,16)
+              print('ROM contributions',sum(totals.values()),totals.most_common(32))
+              print('Other object totals',{k:totals[k] for k in ['data/maps.o','data/map_events.o','data/event_scripts.o','src/tilesets.o','src/tileset_anims.o','src/battle_frontier_trainers.o']})
+              print('Audio by path',sum(v for k,v in totals.items() if k.startswith('sound/')))
+              if mode=='base':
+                  print('Largest data symbols',sorted(((int(a[1],16),a[-1]) for line in nm.splitlines() if len(a:=line.split())==4 and a[2] in 'Rr' and int(a[1],16)>30000),reverse=True)[:30])
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('bytes='+str(n),file=f)
           PY
-  reportAtelier:
-    needs: Atelier
-    runs-on: ubuntu-latest
-    name: "Atelier · ${{ needs.Atelier.outputs.stats }}"
-    steps:
-      - run: echo 'Measurement recorded'
+          python3 tools/quellgrund/check.py
+          if [[ "${{ matrix.profile }}" == sections ]]; then
+            echo 'CFLAGS=-ffunction-sections -fdata-sections' >> "$GITHUB_ENV"
+          fi
+          cat >/tmp/build <<'SH'
+          set -eo pipefail
+          make -j4 -O all >/tmp/compile.log 2>&1 || { tail -30 /tmp/compile.log; exit 1; }
+          grep -E '^ *[EI]?W?RAM:|^ *ROM:' /tmp/compile.log || true
+          python3 /tmp/probe.py "$1"
+          SH
+      - name: Original world
+        run: bash /tmp/build base
+      - name: Keep the 25 valley maps, redirect older destinations on this runner only
+        run: |
+          python3 /tmp/probe.py maps
+          bash /tmp/build after_maps
+      - name: Collect unreferenced map scripts
+        run: |
+          python3 /tmp/probe.py scripts
+          bash /tmp/build after_scripts
+      - name: Collect unreferenced environment graphics
+        run: |
+          python3 /tmp/probe.py tiles
+          bash /tmp/build after_tiles
+      - name: Walk to the first gym in mGBA
+        run: |
+          sudo apt-get -qq install -y --no-install-recommends libmgba-dev > /tmp/mgba.log 2>&1 || { tail /tmp/mgba.log; exit 1; }
+          cc -O2 tools/quellgrund/walk.c -lmgba -o /tmp/walk
+          arm-none-eabi-nm pokeemerald.elf > /tmp/valley-symbols
+          symbol() { awk -v label="$1" '$3==label {print $1}' /tmp/valley-symbols; }
+          timeout 120 /tmp/walk pokeemerald.gba "$(symbol gSaveBlock1Ptr)" "$(symbol gPartiesCount)" "$(symbol gMain)"
+          echo 'mGBA reached the gym using a new game.' >> "$GITHUB_STEP_SUMMARY"
