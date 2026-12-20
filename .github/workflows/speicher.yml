@@ -45,7 +45,19 @@ jobs:
           layouts=json.loads(read('data/layouts/layouts.json'))['layouts']
           keep={a['name'].removesuffix('_Layout') for a in layouts if a['name'].startswith(own)}
           assert len(keep)==25
-          if mode=='maps':
+          if mode=='empty':
+              # Production arrays on this pinned revision have no messages. Share one read-only empty row.
+              def fold(s):
+                  for label in ('sTrainerSlides','sFrontierTrainerSlides'):
+                      start=s.index('static const u8* const '+label+'[')
+                      end=s.index('\n};',start)+3
+                      assert ''.join(s[s.index('\n{',start):end].split())=='{[DIFFICULTY_NORMAL]={},};'
+                      s=s[:start]+s[end:]
+                  start=s.index('    if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))',s.index('static const u8* const *GetTrainerSlideArray('))
+                  end=s.index('#endif // TESTING',start)
+                  return s[:start]+'    static const u8* const empty[TRAINER_SLIDE_COUNT] = {NULL};\n    return empty;\n'+s[end:]
+              change('src/trainer_slide.c',fold)
+          elif mode=='maps':
               # Preserve the numeric slots. Old destinations alias the same room in this disposable test.
               groups=set(re.findall(r'^\s*\.4byte\s+(\w+)\s*$',read(grpfile).split('gMapGroups::')[0],re.M))
               assert keep<=groups and len(groups)>400
@@ -68,7 +80,9 @@ jobs:
               for f in ('maps','map_events'): P('data/'+f+'.s').touch()
           elif mode=='scripts':
               change('ld_script_modern.ld',lambda s:s.replace('data/*.o(script_data);','data/*.o(script_data script_data.*);'))
-              change('data/event_scripts.s',lambda s:re.sub(r'^[ \t]*\.include "data/maps/(\w+)/scripts.inc"',lambda m:'\t.pushsection script_data.test.'+m[1]+', "aw", %progbits\n'+m[0]+'\n\t.popsection' if m[1] not in keep else m[0],s,flags=re.M))
+              # Script sizes in ELF cannot span input sections. Omit only the debug .size pass for this rebuild.
+              change('Makefile',lambda s:s.replace('$(PREPROC) -s $< charmap.txt','$(PREPROC) $< charmap.txt'))
+              change('data/event_scripts.s',lambda s:re.sub(r'^[ \t]*\.include "data/maps/(\w+)/scripts.inc"',lambda m:'\t.pushsection script_data.test.'+m[1]+', "aw", %progbits\n\t.set _last_implicit_waitstate, -1\n'+m[0]+'\n\t.popsection\n\t.set _last_implicit_waitstate, -1' if m[1] not in keep else m[0],s,flags=re.M))
           elif mode=='tiles':
               with open('Makefile','a') as f:
                   print('\n$(C_BUILDDIR)/tilesets.o $(C_BUILDDIR)/tileset_anims.o: override CFLAGS += -ffunction-sections -fdata-sections',file=f)
@@ -92,9 +106,9 @@ jobs:
               print(cmd('size','-A',elf)[:600])
               linked=read('pokeemerald.map').split('Linker script and memory map')[-1]
               totals=collections.Counter()
-              for a,b,path in re.findall(r'^\s*(0x[\da-f]+)\s+(0x[\da-f]+)\s+(\S+\.o)\s*$',linked,re.M):
+              for a,b,path in re.findall(r'^[ \t]*(?:[.\w]+[ \t]+)?(0x[\da-f]+)\s+(0x[\da-f]+)\s+(\S+\.o)\s*$',linked,re.M):
                   if 0x8000000<=int(a,16)<0xa000000:totals[path]+=int(b,16)
-              print('ROM contributions',sum(totals.values()),totals.most_common(32))
+              print('Selected object totals',sum(totals.values()),totals.most_common(32))
               print('Other object totals',{k:totals[k] for k in ['data/maps.o','data/map_events.o','data/event_scripts.o','src/tilesets.o','src/tileset_anims.o','src/battle_frontier_trainers.o']})
               print('Audio by path',sum(v for k,v in totals.items() if k.startswith('sound/')))
               if mode=='base':
@@ -113,18 +127,22 @@ jobs:
           SH
       - name: Original world
         run: bash /tmp/build base
+      - name: Deduplicate two empty tables for trainer battle dialogue
+        run: |
+          python3 /tmp/probe.py empty
+          bash /tmp/build after_empty
       - name: Keep the 25 valley maps, redirect older destinations on this runner only
         run: |
           python3 /tmp/probe.py maps
           bash /tmp/build after_maps
-      - name: Collect unreferenced map scripts
-        run: |
-          python3 /tmp/probe.py scripts
-          bash /tmp/build after_scripts
       - name: Collect unreferenced environment graphics
         run: |
           python3 /tmp/probe.py tiles
           bash /tmp/build after_tiles
+      - name: Collect unreferenced map scripts
+        run: |
+          python3 /tmp/probe.py scripts
+          bash /tmp/build after_scripts
       - name: Walk to the first gym in mGBA
         run: |
           sudo apt-get -qq install -y --no-install-recommends libmgba-dev > /tmp/mgba.log 2>&1 || { tail /tmp/mgba.log; exit 1; }
